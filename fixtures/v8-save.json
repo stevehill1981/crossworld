@@ -1,0 +1,338 @@
+{
+  "version": 5,
+  "turn": 1,
+  "seq": 14,
+  "events": [
+    {
+      "seq": 1,
+      "turn": 0,
+      "type": "citizens.initialized",
+      "data": {
+        "count": 3
+      }
+    },
+    {
+      "seq": 2,
+      "turn": 0,
+      "type": "fiscal.enabled",
+      "data": {
+        "profile": "circular/1",
+        "openingMoney": 550
+      }
+    },
+    {
+      "seq": 3,
+      "turn": 0,
+      "type": "command.accepted",
+      "data": {
+        "command": {
+          "id": "v8-fixture-1",
+          "actor": "treasury",
+          "type": "enable-circular"
+        }
+      }
+    },
+    {
+      "seq": 4,
+      "turn": 1,
+      "type": "citizen.work",
+      "data": {
+        "citizen": "person-iron",
+        "town": "iron",
+        "good": "coal",
+        "wage": 4,
+        "produced": 2
+      }
+    },
+    {
+      "seq": 5,
+      "turn": 1,
+      "type": "citizen.work",
+      "data": {
+        "citizen": "person-mill",
+        "town": "mill",
+        "good": "food",
+        "wage": 3,
+        "produced": 2
+      }
+    },
+    {
+      "seq": 6,
+      "turn": 1,
+      "type": "citizen.work",
+      "data": {
+        "citizen": "person-ash",
+        "town": "ash",
+        "good": "tools",
+        "wage": 5,
+        "produced": 2
+      }
+    },
+    {
+      "seq": 7,
+      "turn": 1,
+      "type": "citizen.meal",
+      "data": {
+        "citizen": "person-iron",
+        "town": "iron",
+        "price": 2
+      }
+    },
+    {
+      "seq": 8,
+      "turn": 1,
+      "type": "growth",
+      "data": {
+        "town": "iron",
+        "pop": 13
+      }
+    },
+    {
+      "seq": 9,
+      "turn": 1,
+      "type": "citizen.meal",
+      "data": {
+        "citizen": "person-mill",
+        "town": "mill",
+        "price": 1
+      }
+    },
+    {
+      "seq": 10,
+      "turn": 1,
+      "type": "growth",
+      "data": {
+        "town": "mill",
+        "pop": 13
+      }
+    },
+    {
+      "seq": 11,
+      "turn": 1,
+      "type": "citizen.home-rented",
+      "data": {
+        "citizen": "person-mill",
+        "town": "mill",
+        "mode": "autonomous"
+      }
+    },
+    {
+      "seq": 12,
+      "turn": 1,
+      "type": "citizen.meal",
+      "data": {
+        "citizen": "person-ash",
+        "town": "ash",
+        "price": 2
+      }
+    },
+    {
+      "seq": 13,
+      "turn": 1,
+      "type": "growth",
+      "data": {
+        "town": "ash",
+        "pop": 13
+      }
+    },
+    {
+      "seq": 14,
+      "turn": 1,
+      "type": "command.accepted",
+      "data": {
+        "command": {
+          "id": "v8-fixture-2",
+          "actor": "clock",
+          "type": "advance"
+        }
+      }
+    }
+  ],
+  "receipts": {
+    "v8-fixture-1": {
+      "ok": true,
+      "seq": 3
+    },
+    "v8-fixture-2": {
+      "ok": true,
+      "seq": 14
+    }
+  },
+  "worlds": [
+    {
+      "id": "steam",
+      "year": 1880,
+      "week": 1,
+      "rate": 1
+    }
+  ],
+  "towns": [
+    {
+      "id": "iron",
+      "name": "Ironbridge",
+      "world": "steam",
+      "pop": 13,
+      "cash": 66,
+      "stock": {
+        "food": 13,
+        "coal": 36,
+        "tools": 10
+      },
+      "industry": {
+        "food": 0,
+        "coal": 3,
+        "tools": 0
+      },
+      "housing": 1,
+      "household": {
+        "cash": 24,
+        "wage": 1,
+        "payroll": 11,
+        "purchases": 10,
+        "contracts": 0,
+        "maintenance": 0,
+        "last": {
+          "workers": 11,
+          "payroll": 11,
+          "food": 6,
+          "foodNeeded": 6,
+          "coal": 4,
+          "coalNeeded": 4
+        }
+      }
+    },
+    {
+      "id": "mill",
+      "name": "Millford",
+      "world": "steam",
+      "pop": 13,
+      "cash": 66,
+      "stock": {
+        "food": 33,
+        "coal": 16,
+        "tools": 10
+      },
+      "industry": {
+        "food": 3,
+        "coal": 0,
+        "tools": 0
+      },
+      "housing": 1,
+      "household": {
+        "cash": 24,
+        "wage": 1,
+        "payroll": 11,
+        "purchases": 10,
+        "contracts": 0,
+        "maintenance": 0,
+        "last": {
+          "workers": 11,
+          "payroll": 11,
+          "food": 6,
+          "foodNeeded": 6,
+          "coal": 4,
+          "coalNeeded": 4
+        }
+      }
+    },
+    {
+      "id": "ash",
+      "name": "Ashwick",
+      "world": "steam",
+      "pop": 13,
+      "cash": 65,
+      "stock": {
+        "food": 19,
+        "coal": 22,
+        "tools": 18
+      },
+      "industry": {
+        "food": 1,
+        "coal": 1,
+        "tools": 1
+      },
+      "housing": 1,
+      "household": {
+        "cash": 24,
+        "wage": 1,
+        "payroll": 11,
+        "purchases": 10,
+        "contracts": 0,
+        "maintenance": 0,
+        "last": {
+          "workers": 11,
+          "payroll": 11,
+          "food": 6,
+          "foodNeeded": 6,
+          "coal": 4,
+          "coalNeeded": 4
+        }
+      }
+    }
+  ],
+  "rail": 150,
+  "merchant": 100,
+  "routes": [],
+  "gate": false,
+  "citizens": [
+    {
+      "id": "person-iron",
+      "name": "Ada",
+      "town": "iron",
+      "cash": 10,
+      "job": "auto",
+      "controlled": false,
+      "hunger": 0,
+      "meals": 1,
+      "worked": 1,
+      "lastJob": "coal",
+      "home": null,
+      "housedWeeks": 0,
+      "goal": "security",
+      "workshop": null,
+      "businessWeeks": 0,
+      "businessProfit": 0
+    },
+    {
+      "id": "person-mill",
+      "name": "Thomas",
+      "town": "mill",
+      "cash": 10,
+      "job": "auto",
+      "controlled": false,
+      "hunger": 0,
+      "meals": 1,
+      "worked": 1,
+      "lastJob": "food",
+      "home": "mill",
+      "housedWeeks": 0,
+      "goal": "home",
+      "workshop": null,
+      "businessWeeks": 0,
+      "businessProfit": 0
+    },
+    {
+      "id": "person-ash",
+      "name": "Ellen",
+      "town": "ash",
+      "cash": 11,
+      "job": "auto",
+      "controlled": false,
+      "hunger": 0,
+      "meals": 1,
+      "worked": 1,
+      "lastJob": "tools",
+      "home": null,
+      "housedWeeks": 0,
+      "goal": "enterprise",
+      "workshop": null,
+      "businessWeeks": 0,
+      "businessProfit": 0
+    }
+  ],
+  "fiscal": {
+    "profile": "circular/1",
+    "openingMoney": 550,
+    "enabledTurn": 0
+  }
+}

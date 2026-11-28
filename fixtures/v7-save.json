@@ -1,0 +1,1370 @@
+{
+  "version": 4,
+  "turn": 4,
+  "seq": 108,
+  "events": [
+    {
+      "seq": 1,
+      "turn": 0,
+      "type": "citizens.initialized",
+      "data": {
+        "count": 5
+      }
+    },
+    {
+      "seq": 2,
+      "turn": 0,
+      "type": "livelihoods.initialized",
+      "data": {
+        "count": 5
+      }
+    },
+    {
+      "seq": 3,
+      "turn": 0,
+      "type": "command.accepted",
+      "data": {
+        "command": {
+          "id": "prior-1",
+          "actor": "rail",
+          "type": "build",
+          "a": "iron",
+          "b": "mill",
+          "good": "food"
+        }
+      }
+    },
+    {
+      "seq": 4,
+      "turn": 0,
+      "type": "command.accepted",
+      "data": {
+        "command": {
+          "id": "prior-2",
+          "actor": "council",
+          "type": "invest",
+          "a": "iron",
+          "good": "food"
+        }
+      }
+    },
+    {
+      "seq": 5,
+      "turn": 1,
+      "type": "citizen.work",
+      "data": {
+        "citizen": "person-iron",
+        "town": "iron",
+        "good": "coal",
+        "wage": 4,
+        "produced": 2
+      }
+    },
+    {
+      "seq": 6,
+      "turn": 1,
+      "type": "citizen.work",
+      "data": {
+        "citizen": "person-mill",
+        "town": "mill",
+        "good": "food",
+        "wage": 3,
+        "produced": 2
+      }
+    },
+    {
+      "seq": 7,
+      "turn": 1,
+      "type": "citizen.work",
+      "data": {
+        "citizen": "person-ash",
+        "town": "ash",
+        "good": "tools",
+        "wage": 5,
+        "produced": 2
+      }
+    },
+    {
+      "seq": 8,
+      "turn": 1,
+      "type": "shipment",
+      "data": {
+        "from": "mill",
+        "to": "iron",
+        "good": "food",
+        "quantity": 7,
+        "carrier": "rail"
+      }
+    },
+    {
+      "seq": 9,
+      "turn": 1,
+      "type": "citizen.meal",
+      "data": {
+        "citizen": "person-iron",
+        "town": "iron",
+        "price": 1
+      }
+    },
+    {
+      "seq": 10,
+      "turn": 1,
+      "type": "growth",
+      "data": {
+        "town": "iron",
+        "pop": 13
+      }
+    },
+    {
+      "seq": 11,
+      "turn": 1,
+      "type": "citizen.meal",
+      "data": {
+        "citizen": "person-mill",
+        "town": "mill",
+        "price": 1
+      }
+    },
+    {
+      "seq": 12,
+      "turn": 1,
+      "type": "growth",
+      "data": {
+        "town": "mill",
+        "pop": 13
+      }
+    },
+    {
+      "seq": 13,
+      "turn": 1,
+      "type": "citizen.home-rented",
+      "data": {
+        "citizen": "person-mill",
+        "town": "mill",
+        "mode": "autonomous"
+      }
+    },
+    {
+      "seq": 14,
+      "turn": 1,
+      "type": "citizen.meal",
+      "data": {
+        "citizen": "person-ash",
+        "town": "ash",
+        "price": 2
+      }
+    },
+    {
+      "seq": 15,
+      "turn": 1,
+      "type": "growth",
+      "data": {
+        "town": "ash",
+        "pop": 13
+      }
+    },
+    {
+      "seq": 16,
+      "turn": 1,
+      "type": "citizen.work",
+      "data": {
+        "citizen": "person-port",
+        "town": "port",
+        "good": "tools",
+        "wage": 5,
+        "produced": 2
+      }
+    },
+    {
+      "seq": 17,
+      "turn": 1,
+      "type": "citizen.work",
+      "data": {
+        "citizen": "person-vale",
+        "town": "vale",
+        "good": "coal",
+        "wage": 4,
+        "produced": 2
+      }
+    },
+    {
+      "seq": 18,
+      "turn": 1,
+      "type": "citizen.meal",
+      "data": {
+        "citizen": "person-port",
+        "town": "port",
+        "price": 2
+      }
+    },
+    {
+      "seq": 19,
+      "turn": 1,
+      "type": "growth",
+      "data": {
+        "town": "port",
+        "pop": 13
+      }
+    },
+    {
+      "seq": 20,
+      "turn": 1,
+      "type": "citizen.meal",
+      "data": {
+        "citizen": "person-vale",
+        "town": "vale",
+        "price": 1
+      }
+    },
+    {
+      "seq": 21,
+      "turn": 1,
+      "type": "growth",
+      "data": {
+        "town": "vale",
+        "pop": 13
+      }
+    },
+    {
+      "seq": 22,
+      "turn": 1,
+      "type": "citizen.home-rented",
+      "data": {
+        "citizen": "person-vale",
+        "town": "vale",
+        "mode": "autonomous"
+      }
+    },
+    {
+      "seq": 23,
+      "turn": 1,
+      "type": "citizen.work",
+      "data": {
+        "citizen": "person-port",
+        "town": "port",
+        "good": "tools",
+        "wage": 5,
+        "produced": 2
+      }
+    },
+    {
+      "seq": 24,
+      "turn": 1,
+      "type": "citizen.work",
+      "data": {
+        "citizen": "person-vale",
+        "town": "vale",
+        "good": "coal",
+        "wage": 4,
+        "produced": 2
+      }
+    },
+    {
+      "seq": 25,
+      "turn": 1,
+      "type": "citizen.meal",
+      "data": {
+        "citizen": "person-port",
+        "town": "port",
+        "price": 2
+      }
+    },
+    {
+      "seq": 26,
+      "turn": 1,
+      "type": "growth",
+      "data": {
+        "town": "port",
+        "pop": 14
+      }
+    },
+    {
+      "seq": 27,
+      "turn": 1,
+      "type": "citizen.meal",
+      "data": {
+        "citizen": "person-vale",
+        "town": "vale",
+        "price": 1
+      }
+    },
+    {
+      "seq": 28,
+      "turn": 1,
+      "type": "growth",
+      "data": {
+        "town": "vale",
+        "pop": 14
+      }
+    },
+    {
+      "seq": 29,
+      "turn": 1,
+      "type": "citizen.rent-paid",
+      "data": {
+        "citizen": "person-vale",
+        "town": "vale",
+        "amount": 2
+      }
+    },
+    {
+      "seq": 30,
+      "turn": 1,
+      "type": "command.accepted",
+      "data": {
+        "command": {
+          "id": "prior-3",
+          "actor": "clock",
+          "type": "advance"
+        }
+      }
+    },
+    {
+      "seq": 31,
+      "turn": 2,
+      "type": "citizen.work",
+      "data": {
+        "citizen": "person-iron",
+        "town": "iron",
+        "good": "coal",
+        "wage": 4,
+        "produced": 2
+      }
+    },
+    {
+      "seq": 32,
+      "turn": 2,
+      "type": "citizen.work",
+      "data": {
+        "citizen": "person-mill",
+        "town": "mill",
+        "good": "food",
+        "wage": 3,
+        "produced": 2
+      }
+    },
+    {
+      "seq": 33,
+      "turn": 2,
+      "type": "citizen.work",
+      "data": {
+        "citizen": "person-ash",
+        "town": "ash",
+        "good": "tools",
+        "wage": 5,
+        "produced": 2
+      }
+    },
+    {
+      "seq": 34,
+      "turn": 2,
+      "type": "shipment",
+      "data": {
+        "from": "mill",
+        "to": "iron",
+        "good": "food",
+        "quantity": 7,
+        "carrier": "rail"
+      }
+    },
+    {
+      "seq": 35,
+      "turn": 2,
+      "type": "citizen.meal",
+      "data": {
+        "citizen": "person-iron",
+        "town": "iron",
+        "price": 1
+      }
+    },
+    {
+      "seq": 36,
+      "turn": 2,
+      "type": "growth",
+      "data": {
+        "town": "iron",
+        "pop": 14
+      }
+    },
+    {
+      "seq": 37,
+      "turn": 2,
+      "type": "citizen.meal",
+      "data": {
+        "citizen": "person-mill",
+        "town": "mill",
+        "price": 1
+      }
+    },
+    {
+      "seq": 38,
+      "turn": 2,
+      "type": "growth",
+      "data": {
+        "town": "mill",
+        "pop": 14
+      }
+    },
+    {
+      "seq": 39,
+      "turn": 2,
+      "type": "citizen.rent-paid",
+      "data": {
+        "citizen": "person-mill",
+        "town": "mill",
+        "amount": 2
+      }
+    },
+    {
+      "seq": 40,
+      "turn": 2,
+      "type": "citizen.meal",
+      "data": {
+        "citizen": "person-ash",
+        "town": "ash",
+        "price": 2
+      }
+    },
+    {
+      "seq": 41,
+      "turn": 2,
+      "type": "growth",
+      "data": {
+        "town": "ash",
+        "pop": 14
+      }
+    },
+    {
+      "seq": 42,
+      "turn": 2,
+      "type": "citizen.work",
+      "data": {
+        "citizen": "person-port",
+        "town": "port",
+        "good": "tools",
+        "wage": 5,
+        "produced": 2
+      }
+    },
+    {
+      "seq": 43,
+      "turn": 2,
+      "type": "citizen.work",
+      "data": {
+        "citizen": "person-vale",
+        "town": "vale",
+        "good": "coal",
+        "wage": 4,
+        "produced": 2
+      }
+    },
+    {
+      "seq": 44,
+      "turn": 2,
+      "type": "citizen.meal",
+      "data": {
+        "citizen": "person-port",
+        "town": "port",
+        "price": 2
+      }
+    },
+    {
+      "seq": 45,
+      "turn": 2,
+      "type": "growth",
+      "data": {
+        "town": "port",
+        "pop": 15
+      }
+    },
+    {
+      "seq": 46,
+      "turn": 2,
+      "type": "citizen.meal",
+      "data": {
+        "citizen": "person-vale",
+        "town": "vale",
+        "price": 1
+      }
+    },
+    {
+      "seq": 47,
+      "turn": 2,
+      "type": "growth",
+      "data": {
+        "town": "vale",
+        "pop": 15
+      }
+    },
+    {
+      "seq": 48,
+      "turn": 2,
+      "type": "citizen.rent-paid",
+      "data": {
+        "citizen": "person-vale",
+        "town": "vale",
+        "amount": 2
+      }
+    },
+    {
+      "seq": 49,
+      "turn": 2,
+      "type": "citizen.work",
+      "data": {
+        "citizen": "person-port",
+        "town": "port",
+        "good": "tools",
+        "wage": 5,
+        "produced": 2
+      }
+    },
+    {
+      "seq": 50,
+      "turn": 2,
+      "type": "citizen.work",
+      "data": {
+        "citizen": "person-vale",
+        "town": "vale",
+        "good": "coal",
+        "wage": 4,
+        "produced": 2
+      }
+    },
+    {
+      "seq": 51,
+      "turn": 2,
+      "type": "citizen.meal",
+      "data": {
+        "citizen": "person-port",
+        "town": "port",
+        "price": 2
+      }
+    },
+    {
+      "seq": 52,
+      "turn": 2,
+      "type": "growth",
+      "data": {
+        "town": "port",
+        "pop": 16
+      }
+    },
+    {
+      "seq": 53,
+      "turn": 2,
+      "type": "citizen.meal",
+      "data": {
+        "citizen": "person-vale",
+        "town": "vale",
+        "price": 1
+      }
+    },
+    {
+      "seq": 54,
+      "turn": 2,
+      "type": "growth",
+      "data": {
+        "town": "vale",
+        "pop": 16
+      }
+    },
+    {
+      "seq": 55,
+      "turn": 2,
+      "type": "citizen.rent-paid",
+      "data": {
+        "citizen": "person-vale",
+        "town": "vale",
+        "amount": 2
+      }
+    },
+    {
+      "seq": 56,
+      "turn": 2,
+      "type": "command.accepted",
+      "data": {
+        "command": {
+          "id": "prior-4",
+          "actor": "clock",
+          "type": "advance"
+        }
+      }
+    },
+    {
+      "seq": 57,
+      "turn": 3,
+      "type": "citizen.work",
+      "data": {
+        "citizen": "person-iron",
+        "town": "iron",
+        "good": "coal",
+        "wage": 4,
+        "produced": 2
+      }
+    },
+    {
+      "seq": 58,
+      "turn": 3,
+      "type": "citizen.work",
+      "data": {
+        "citizen": "person-mill",
+        "town": "mill",
+        "good": "food",
+        "wage": 3,
+        "produced": 2
+      }
+    },
+    {
+      "seq": 59,
+      "turn": 3,
+      "type": "citizen.work",
+      "data": {
+        "citizen": "person-ash",
+        "town": "ash",
+        "good": "tools",
+        "wage": 5,
+        "produced": 2
+      }
+    },
+    {
+      "seq": 60,
+      "turn": 3,
+      "type": "shipment",
+      "data": {
+        "from": "mill",
+        "to": "iron",
+        "good": "food",
+        "quantity": 7,
+        "carrier": "rail"
+      }
+    },
+    {
+      "seq": 61,
+      "turn": 3,
+      "type": "citizen.meal",
+      "data": {
+        "citizen": "person-iron",
+        "town": "iron",
+        "price": 1
+      }
+    },
+    {
+      "seq": 62,
+      "turn": 3,
+      "type": "growth",
+      "data": {
+        "town": "iron",
+        "pop": 15
+      }
+    },
+    {
+      "seq": 63,
+      "turn": 3,
+      "type": "citizen.meal",
+      "data": {
+        "citizen": "person-mill",
+        "town": "mill",
+        "price": 1
+      }
+    },
+    {
+      "seq": 64,
+      "turn": 3,
+      "type": "growth",
+      "data": {
+        "town": "mill",
+        "pop": 15
+      }
+    },
+    {
+      "seq": 65,
+      "turn": 3,
+      "type": "citizen.rent-paid",
+      "data": {
+        "citizen": "person-mill",
+        "town": "mill",
+        "amount": 2
+      }
+    },
+    {
+      "seq": 66,
+      "turn": 3,
+      "type": "citizen.meal",
+      "data": {
+        "citizen": "person-ash",
+        "town": "ash",
+        "price": 2
+      }
+    },
+    {
+      "seq": 67,
+      "turn": 3,
+      "type": "growth",
+      "data": {
+        "town": "ash",
+        "pop": 15
+      }
+    },
+    {
+      "seq": 68,
+      "turn": 3,
+      "type": "citizen.work",
+      "data": {
+        "citizen": "person-port",
+        "town": "port",
+        "good": "tools",
+        "wage": 5,
+        "produced": 2
+      }
+    },
+    {
+      "seq": 69,
+      "turn": 3,
+      "type": "citizen.work",
+      "data": {
+        "citizen": "person-vale",
+        "town": "vale",
+        "good": "coal",
+        "wage": 4,
+        "produced": 2
+      }
+    },
+    {
+      "seq": 70,
+      "turn": 3,
+      "type": "citizen.meal",
+      "data": {
+        "citizen": "person-port",
+        "town": "port",
+        "price": 2
+      }
+    },
+    {
+      "seq": 71,
+      "turn": 3,
+      "type": "shortage",
+      "data": {
+        "town": "port",
+        "pop": 15
+      }
+    },
+    {
+      "seq": 72,
+      "turn": 3,
+      "type": "citizen.meal",
+      "data": {
+        "citizen": "person-vale",
+        "town": "vale",
+        "price": 1
+      }
+    },
+    {
+      "seq": 73,
+      "turn": 3,
+      "type": "growth",
+      "data": {
+        "town": "vale",
+        "pop": 17
+      }
+    },
+    {
+      "seq": 74,
+      "turn": 3,
+      "type": "citizen.rent-paid",
+      "data": {
+        "citizen": "person-vale",
+        "town": "vale",
+        "amount": 2
+      }
+    },
+    {
+      "seq": 75,
+      "turn": 3,
+      "type": "citizen.work",
+      "data": {
+        "citizen": "person-port",
+        "town": "port",
+        "good": "tools",
+        "wage": 5,
+        "produced": 2
+      }
+    },
+    {
+      "seq": 76,
+      "turn": 3,
+      "type": "citizen.work",
+      "data": {
+        "citizen": "person-vale",
+        "town": "vale",
+        "good": "coal",
+        "wage": 4,
+        "produced": 2
+      }
+    },
+    {
+      "seq": 77,
+      "turn": 3,
+      "type": "citizen.meal",
+      "data": {
+        "citizen": "person-port",
+        "town": "port",
+        "price": 2
+      }
+    },
+    {
+      "seq": 78,
+      "turn": 3,
+      "type": "shortage",
+      "data": {
+        "town": "port",
+        "pop": 14
+      }
+    },
+    {
+      "seq": 79,
+      "turn": 3,
+      "type": "citizen.meal",
+      "data": {
+        "citizen": "person-vale",
+        "town": "vale",
+        "price": 1
+      }
+    },
+    {
+      "seq": 80,
+      "turn": 3,
+      "type": "growth",
+      "data": {
+        "town": "vale",
+        "pop": 18
+      }
+    },
+    {
+      "seq": 81,
+      "turn": 3,
+      "type": "citizen.rent-paid",
+      "data": {
+        "citizen": "person-vale",
+        "town": "vale",
+        "amount": 2
+      }
+    },
+    {
+      "seq": 82,
+      "turn": 3,
+      "type": "command.accepted",
+      "data": {
+        "command": {
+          "id": "prior-5",
+          "actor": "clock",
+          "type": "advance"
+        }
+      }
+    },
+    {
+      "seq": 83,
+      "turn": 4,
+      "type": "citizen.work",
+      "data": {
+        "citizen": "person-iron",
+        "town": "iron",
+        "good": "coal",
+        "wage": 4,
+        "produced": 2
+      }
+    },
+    {
+      "seq": 84,
+      "turn": 4,
+      "type": "citizen.work",
+      "data": {
+        "citizen": "person-mill",
+        "town": "mill",
+        "good": "food",
+        "wage": 3,
+        "produced": 2
+      }
+    },
+    {
+      "seq": 85,
+      "turn": 4,
+      "type": "citizen.work",
+      "data": {
+        "citizen": "person-ash",
+        "town": "ash",
+        "good": "tools",
+        "wage": 5,
+        "produced": 2
+      }
+    },
+    {
+      "seq": 86,
+      "turn": 4,
+      "type": "shipment",
+      "data": {
+        "from": "mill",
+        "to": "iron",
+        "good": "food",
+        "quantity": 5,
+        "carrier": "rail"
+      }
+    },
+    {
+      "seq": 87,
+      "turn": 4,
+      "type": "citizen.meal",
+      "data": {
+        "citizen": "person-iron",
+        "town": "iron",
+        "price": 1
+      }
+    },
+    {
+      "seq": 88,
+      "turn": 4,
+      "type": "growth",
+      "data": {
+        "town": "iron",
+        "pop": 16
+      }
+    },
+    {
+      "seq": 89,
+      "turn": 4,
+      "type": "citizen.meal",
+      "data": {
+        "citizen": "person-mill",
+        "town": "mill",
+        "price": 1
+      }
+    },
+    {
+      "seq": 90,
+      "turn": 4,
+      "type": "growth",
+      "data": {
+        "town": "mill",
+        "pop": 16
+      }
+    },
+    {
+      "seq": 91,
+      "turn": 4,
+      "type": "citizen.rent-paid",
+      "data": {
+        "citizen": "person-mill",
+        "town": "mill",
+        "amount": 2
+      }
+    },
+    {
+      "seq": 92,
+      "turn": 4,
+      "type": "citizen.meal",
+      "data": {
+        "citizen": "person-ash",
+        "town": "ash",
+        "price": 2
+      }
+    },
+    {
+      "seq": 93,
+      "turn": 4,
+      "type": "growth",
+      "data": {
+        "town": "ash",
+        "pop": 16
+      }
+    },
+    {
+      "seq": 94,
+      "turn": 4,
+      "type": "citizen.work",
+      "data": {
+        "citizen": "person-port",
+        "town": "port",
+        "good": "tools",
+        "wage": 5,
+        "produced": 2
+      }
+    },
+    {
+      "seq": 95,
+      "turn": 4,
+      "type": "citizen.work",
+      "data": {
+        "citizen": "person-vale",
+        "town": "vale",
+        "good": "coal",
+        "wage": 4,
+        "produced": 2
+      }
+    },
+    {
+      "seq": 96,
+      "turn": 4,
+      "type": "citizen.meal",
+      "data": {
+        "citizen": "person-port",
+        "town": "port",
+        "price": 3
+      }
+    },
+    {
+      "seq": 97,
+      "turn": 4,
+      "type": "shortage",
+      "data": {
+        "town": "port",
+        "pop": 13
+      }
+    },
+    {
+      "seq": 98,
+      "turn": 4,
+      "type": "citizen.meal",
+      "data": {
+        "citizen": "person-vale",
+        "town": "vale",
+        "price": 1
+      }
+    },
+    {
+      "seq": 99,
+      "turn": 4,
+      "type": "growth",
+      "data": {
+        "town": "vale",
+        "pop": 19
+      }
+    },
+    {
+      "seq": 100,
+      "turn": 4,
+      "type": "citizen.rent-paid",
+      "data": {
+        "citizen": "person-vale",
+        "town": "vale",
+        "amount": 2
+      }
+    },
+    {
+      "seq": 101,
+      "turn": 4,
+      "type": "citizen.work",
+      "data": {
+        "citizen": "person-port",
+        "town": "port",
+        "good": "tools",
+        "wage": 5,
+        "produced": 2
+      }
+    },
+    {
+      "seq": 102,
+      "turn": 4,
+      "type": "citizen.work",
+      "data": {
+        "citizen": "person-vale",
+        "town": "vale",
+        "good": "coal",
+        "wage": 4,
+        "produced": 2
+      }
+    },
+    {
+      "seq": 103,
+      "turn": 4,
+      "type": "citizen.meal",
+      "data": {
+        "citizen": "person-port",
+        "town": "port",
+        "price": 3
+      }
+    },
+    {
+      "seq": 104,
+      "turn": 4,
+      "type": "shortage",
+      "data": {
+        "town": "port",
+        "pop": 12
+      }
+    },
+    {
+      "seq": 105,
+      "turn": 4,
+      "type": "citizen.meal",
+      "data": {
+        "citizen": "person-vale",
+        "town": "vale",
+        "price": 1
+      }
+    },
+    {
+      "seq": 106,
+      "turn": 4,
+      "type": "growth",
+      "data": {
+        "town": "vale",
+        "pop": 20
+      }
+    },
+    {
+      "seq": 107,
+      "turn": 4,
+      "type": "citizen.rent-paid",
+      "data": {
+        "citizen": "person-vale",
+        "town": "vale",
+        "amount": 2
+      }
+    },
+    {
+      "seq": 108,
+      "turn": 4,
+      "type": "command.accepted",
+      "data": {
+        "command": {
+          "id": "prior-6",
+          "actor": "clock",
+          "type": "advance"
+        }
+      }
+    }
+  ],
+  "receipts": {
+    "prior-1": {
+      "ok": true,
+      "seq": 3
+    },
+    "prior-2": {
+      "ok": true,
+      "seq": 4
+    },
+    "prior-3": {
+      "ok": true,
+      "seq": 30
+    },
+    "prior-4": {
+      "ok": true,
+      "seq": 56
+    },
+    "prior-5": {
+      "ok": true,
+      "seq": 82
+    },
+    "prior-6": {
+      "ok": true,
+      "seq": 108
+    }
+  },
+  "worlds": [
+    {
+      "id": "steam",
+      "year": 1880,
+      "week": 4,
+      "rate": 1
+    },
+    {
+      "id": "electric",
+      "year": 1980,
+      "week": 8,
+      "rate": 2
+    }
+  ],
+  "towns": [
+    {
+      "id": "iron",
+      "name": "Ironbridge",
+      "world": "steam",
+      "pop": 16,
+      "cash": 3,
+      "stock": {
+        "food": 40,
+        "coal": 81,
+        "tools": 8
+      },
+      "industry": {
+        "food": 1,
+        "coal": 3,
+        "tools": 0
+      },
+      "housing": 1
+    },
+    {
+      "id": "mill",
+      "name": "Millford",
+      "world": "steam",
+      "pop": 16,
+      "cash": 168,
+      "stock": {
+        "food": 44,
+        "coal": 1,
+        "tools": 10
+      },
+      "industry": {
+        "food": 3,
+        "coal": 0,
+        "tools": 0
+      },
+      "housing": 1
+    },
+    {
+      "id": "ash",
+      "name": "Ashwick",
+      "world": "steam",
+      "pop": 16,
+      "cash": 106,
+      "stock": {
+        "food": 14,
+        "coal": 25,
+        "tools": 42
+      },
+      "industry": {
+        "food": 1,
+        "coal": 1,
+        "tools": 1
+      },
+      "housing": 1
+    },
+    {
+      "id": "port",
+      "name": "Port Meridian",
+      "world": "electric",
+      "pop": 12,
+      "cash": 124,
+      "stock": {
+        "food": 6,
+        "coal": 0,
+        "tools": 218
+      },
+      "industry": {
+        "food": 1,
+        "coal": 0,
+        "tools": 4
+      },
+      "housing": 1
+    },
+    {
+      "id": "vale",
+      "name": "Green Vale",
+      "world": "electric",
+      "pop": 20,
+      "cash": 142,
+      "stock": {
+        "food": 144,
+        "coal": 40,
+        "tools": 10
+      },
+      "industry": {
+        "food": 4,
+        "coal": 1,
+        "tools": 0
+      },
+      "housing": 1
+    }
+  ],
+  "rail": 141,
+  "merchant": 100,
+  "routes": [
+    {
+      "a": "iron",
+      "b": "mill",
+      "good": "food"
+    }
+  ],
+  "gate": false,
+  "citizens": [
+    {
+      "id": "person-iron",
+      "name": "Ada",
+      "town": "iron",
+      "cash": 20,
+      "job": "auto",
+      "controlled": false,
+      "hunger": 0,
+      "meals": 4,
+      "worked": 4,
+      "lastJob": "coal",
+      "home": null,
+      "housedWeeks": 0,
+      "goal": "security",
+      "workshop": null,
+      "businessWeeks": 0,
+      "businessProfit": 0
+    },
+    {
+      "id": "person-mill",
+      "name": "Thomas",
+      "town": "mill",
+      "cash": 10,
+      "job": "auto",
+      "controlled": false,
+      "hunger": 0,
+      "meals": 4,
+      "worked": 4,
+      "lastJob": "food",
+      "home": "mill",
+      "housedWeeks": 3,
+      "goal": "home",
+      "workshop": null,
+      "businessWeeks": 0,
+      "businessProfit": 0
+    },
+    {
+      "id": "person-ash",
+      "name": "Ellen",
+      "town": "ash",
+      "cash": 20,
+      "job": "auto",
+      "controlled": false,
+      "hunger": 0,
+      "meals": 4,
+      "worked": 4,
+      "lastJob": "tools",
+      "home": null,
+      "housedWeeks": 0,
+      "goal": "enterprise",
+      "workshop": null,
+      "businessWeeks": 0,
+      "businessProfit": 0
+    },
+    {
+      "id": "person-port",
+      "name": "Sam",
+      "town": "port",
+      "cash": 30,
+      "job": "auto",
+      "controlled": false,
+      "hunger": 0,
+      "meals": 8,
+      "worked": 8,
+      "lastJob": "tools",
+      "home": null,
+      "housedWeeks": 0,
+      "goal": "enterprise",
+      "workshop": null,
+      "businessWeeks": 0,
+      "businessProfit": 0
+    },
+    {
+      "id": "person-vale",
+      "name": "Jo",
+      "town": "vale",
+      "cash": 18,
+      "job": "auto",
+      "controlled": false,
+      "hunger": 0,
+      "meals": 8,
+      "worked": 8,
+      "lastJob": "coal",
+      "home": "vale",
+      "housedWeeks": 7,
+      "goal": "home",
+      "workshop": null,
+      "businessWeeks": 0,
+      "businessProfit": 0
+    }
+  ]
+}

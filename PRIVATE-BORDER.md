@@ -1,0 +1,31 @@
+# Private border exchange — v0.15.0
+
+A controlled citizen can commit their own workshop's inventory to an existing signed GCP federation/1 barter. The other authority may use a completely different economic model (including the unchanged moneyless Python Haven cooperative). Neither authority needs to expose a private account ID to its peer. No new registry, service, dependency, shared currency or shared clock is required.
+
+## Play
+
+1. Run `python -m pip install -r harbor-requirements.txt` and `python harbor_demo.py` in the extracted release. Steam and Haven have separate saves and keys. Open Steam at `http://127.0.0.1:8081/` and Haven at `http://127.0.0.1:8083/`.
+2. In Steam, take control of Ada, choose coal work, build the Ironbridge–Millford food railway, advance four weeks, open her workshop and choose rest. Enable Treasury's circular economy, Labour, Employment, Business, Market, Freight and Shipment profiles in that order. In Business ledger fund her workshop with 4 cash and buy one coal. Choose workshop work and advance one week; Ada produces two private tools. (If using an existing save, funds and availability may differ.)
+3. Visit `/private-border`, choose Ada, the trusted Haven authority and partner settlement `haven`. Offer **2 tools** for **2 coal**. Copy the signed offer to Haven's barter interface, accept, copy the acceptance back to Steam and commit, then relay the commitment to Haven and finish. The tools leave Ada's inventory at offer time and the coal arrives there at commit time. Haven uses its own communal inventory.
+4. Back in Steam, advance time. Ada can make more tools from imported coal. Haven's clock need not move. The municipality neither pays nor supplies the barter goods. If the other side is unavailable, continue local play, or cancel an uncommitted seller offer and relay the cancellation. A buyer cannot unilaterally unwind accepted escrow.
+
+Use fresh demo saves for the walkthrough. The first successful private reservation upgrades the local save from schema 11 to 12. Back up before using this feature; do not run old binaries against schema 12. Combined worlds and older optional profiles retain their behavior. A subsequent release or change of the owner's occupation does not revoke a previously signed obligation.
+
+## Local API extension
+
+Discovery advertises `federation.privateInventory` with `profile: crossworld-private-border/1`, `report: /private-border/report`, `page: /private-border`, `ownerField: privateOwner`, and `goods: [coal, tools]` only when a separate Node authority has shipment contracts enabled. `GET /private-border/report` exposes accounts, controlled state, reserved space and locally bound transfers. When disabled the report is read-only and marks itself disabled.
+
+On `POST /federation/action`, supply optional `privateOwner` (a local citizen ID) on `offer` or `accept` only. For `offer`, the other fields are the existing `id`, `peer`, `give`, `want`. For `accept`, supply the original signed `message`. The owner must be controlled and own an account at the local settlement named in the appropriate leg. Distinct coal/tools legs of 1–12 units are supported; food is not a workshop inventory good. Other request shapes are unchanged. Without `privateOwner`, an ordinary public-stock exchange is initiated. A replay must use the same binding as the original reservation; switching between public and private stock or between owners is rejected. The usual commit, finish, cancel and unwind actions resolve the immutable local binding without requiring owner control or another owner argument. Signed envelopes and settlement IDs are unchanged; `privateOwner` exists only in the local record, never in signed terms. Both sides can bind a private account independently; neither is required to do so.
+
+## Inventory and lifecycle
+
+- At offer or acceptance, outgoing goods are physically deducted. Reserve space for both a possible refund and the incoming goods. Each good's physical inventory plus all pending local inbound shipment quantities plus private-border holds must stay at or below 24 units. The outgoing and incoming goods must be distinct, so the holds never overlap for a single contract.
+- All local production and procurement paths use the shared reservation calculation. Automatic replenishment treats held capacity conservatively as potential incoming inventory, so it does not fill space needed for refund or delivery. It does not automatically initiate or accept cross-authority agreements.
+- No public stock or cash is changed on the private side. Accounting retains existing cash flow semantics (barter carries no cash valuation). The existing signed protocol decides when to credit the incoming or refunded stock; closing or specializing a workshop is blocked while its private obligations remain pending. Existing local shipments are unchanged.
+- Persistent records bind an owner and settlement; startup validates capacity and pending account existence. A schema-12 save cannot load under a schema-11 engine. Terminal transfers remain in history even if the workshop later closes.
+
+## Evidence and boundaries
+
+The independent HTTP client exercised a real Node forge and unchanged Python Haven authority. It exported two private tools for two coal, with identical Node municipal stock and money before and after barter, then tested the reverse direction with both signed cancellation and success. Remaining imported coal produced two additional private tools on the next Steam week while Haven's clock stayed fixed. The engine tests also bind private accounts on both sides and exercise reserved-space guards, replay and 50 further turns of monetary invariants. See TESTS.md and TEST-OUTPUT.txt.
+
+This is trusted-operator prototype software, not authenticated multiplayer ownership. Control is a simulation state, not an identity credential. Settlement is manually relayed, not an atomic distributed transaction; a lost peer can leave accepted goods locked, and a dishonest operator can misrepresent inventory. There is no timeout refund, arbitration, remote account discovery, cross-world carrier, transport duration, automatic cross-world contracting, exchange-rate model or third-party identity system. The wire profile is unchanged and no peer is forced to implement the extension. No central owner is required.

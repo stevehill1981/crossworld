@@ -1,0 +1,158 @@
+Crossworld v0.36.0 verification
+63 inherited and 66 final non-browser suites passed; separate schema-21 compatibility check passed in both runs.
+
+BASELINE (exit code and test)
+0 barter_replenishment_http_test.py
+0 barter_replenishment_test.js
+0 business_http_test.py
+0 business_test.js
+0 carriage_federation_http_test.py
+0 carriage_http_test.py
+0 carriage_test.js
+0 competition_http_test.py
+0 competition_test.js
+0 demand_competition_http_test.py
+0 demand_competition_test.js
+0 demand_http_test.py
+0 demand_test.js
+0 employment_http_test.py
+0 employment_test.js
+0 expiry_http_test.py
+0 expiry_test.js
+0 federation_test.py
+0 fiscal_http_test.py
+0 fiscal_test.js
+0 freight_http_test.py
+0 freight_test.js
+0 harbor_people_test.py
+0 harbor_test.py
+0 household_budget_http_test.py
+0 household_budget_test.js
+0 household_private_http_test.py
+0 household_private_test.js
+0 household_retail_http_test.py
+0 household_retail_test.js
+0 integration_test.py
+0 labour_http_test.py
+0 labour_test.js
+0 livelihood_http_test.py
+0 livelihood_test.js
+0 mandates_http_test.py
+0 mandates_test.js
+0 market_http_test.py
+0 market_test.js
+0 needs_http_test.py
+0 needs_test.js
+0 planning_http_test.py
+0 planning_test.js
+0 private_border_http_test.py
+0 private_border_test.js
+0 private_purchase_http_test.py
+0 private_purchase_test.js
+0 purchase_http_test.py
+0 reliability_http_test.py
+0 reliability_test.js
+0 shipments_http_test.py
+0 shipments_test.js
+0 shop_federation_http_test.py
+0 shop_federation_test.js
+0 shop_freight_http_test.py
+0 shop_freight_test.js
+0 shopkeeper_http_test.py
+0 shopkeeper_test.js
+0 supplier_discovery_http_test.py
+0 supplier_discovery_test.js
+0 surplus_http_test.py
+0 surplus_test.js
+0 test.js
+0 verification/v28-expiry-compat.js
+
+FINAL (exit code and test)
+0 barter_replenishment_http_test.py
+0 barter_replenishment_test.js
+0 business_http_test.py
+0 business_test.js
+0 carriage_federation_http_test.py
+0 carriage_http_test.py
+0 carriage_schedule_federation_http_test.py
+0 carriage_schedule_http_test.py
+0 carriage_schedule_test.js
+0 carriage_test.js
+0 competition_http_test.py
+0 competition_test.js
+0 demand_competition_http_test.py
+0 demand_competition_test.js
+0 demand_http_test.py
+0 demand_test.js
+0 employment_http_test.py
+0 employment_test.js
+0 expiry_http_test.py
+0 expiry_test.js
+0 federation_test.py
+0 fiscal_http_test.py
+0 fiscal_test.js
+0 freight_http_test.py
+0 freight_test.js
+0 harbor_people_test.py
+0 harbor_test.py
+0 household_budget_http_test.py
+0 household_budget_test.js
+0 household_private_http_test.py
+0 household_private_test.js
+0 household_retail_http_test.py
+0 household_retail_test.js
+0 integration_test.py
+0 labour_http_test.py
+0 labour_test.js
+0 livelihood_http_test.py
+0 livelihood_test.js
+0 mandates_http_test.py
+0 mandates_test.js
+0 market_http_test.py
+0 market_test.js
+0 needs_http_test.py
+0 needs_test.js
+0 planning_http_test.py
+0 planning_test.js
+0 private_border_http_test.py
+0 private_border_test.js
+0 private_purchase_http_test.py
+0 private_purchase_test.js
+0 purchase_http_test.py
+0 reliability_http_test.py
+0 reliability_test.js
+0 shipments_http_test.py
+0 shipments_test.js
+0 shop_federation_http_test.py
+0 shop_federation_test.js
+0 shop_freight_http_test.py
+0 shop_freight_test.js
+0 shopkeeper_http_test.py
+0 shopkeeper_test.js
+0 supplier_discovery_http_test.py
+0 supplier_discovery_test.js
+0 surplus_http_test.py
+0 surplus_test.js
+0 test.js
+0 verification/v28-expiry-compat.js
+
+LIVE LOCAL DEMO
+Local-only policy: no remote booking despite available freight
+First booking: 1 coal, 2 cash escrow, 1 cash committed to Ellen on delivery
+Second booking: 2 coal in transit, 4 cash escrow, weekly worker and carrier caps respected
+Delivery 1: escrow 2, supplier revenue 1, shop cash 5, shop sales 3, household {'town': 'mill', 'world': 'steam', 'week': 15, 'turn': 15, 'price': 3, 'protectedCash': 3, 'cashAfter': 35, 'outcome': 'heated', 'seller': 'person-mill', 'listing': 'retail:15:266'}
+Ellen earned 1 cumulative carriage cash; no business ownership
+Delivery 2: escrow 0, supplier revenue 2, shop cash 8, shop sales 6, household {'town': 'mill', 'world': 'steam', 'week': 16, 'turn': 16, 'price': 3, 'protectedCash': 3, 'cashAfter': 33, 'outcome': 'heated', 'seller': 'person-mill', 'listing': 'retail:16:285'}
+Ellen earned 2 cumulative carriage cash; no business ownership
+PASS: two committed wages survive schedule pause, withdrawal, closure and restart; real household purchases and conserved money
+PASS: exact restart and independent peer unchanged
+
+LIVE INDEPENDENT HAVEN DEMO
+First autonomous tool order: 2 cash escrow, shop cash 6 -> 4, one tool inbound
+First import consumed by household: 3 cash revenue, second tool ordered autonomously, shop cash 5
+Ellen earned 2 cash from delivering tools used for independent Haven barter; no business ownership
+Autonomous carriage schedule selected work across local weeks; no manual acceptance
+Second household sale: shop cash 8, supplier revenue 2, freight fees 2, total retail revenue 6
+PASS: two autonomous tool orders, two signed independent Haven trades, two heating purchases, pause/restart, exhausted budget, no manual tool orders, conserved cash and independent clocks
+
+Changed JS syntax checks and Python compilation passed. Browser behavior not tested. Outer runner timeouts resolved by rerunning unrecorded tests.

@@ -1,0 +1,18 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),crypto=require('node:crypto'),g=require('./engine'),f=require('./federation'),m=require('./mandates'),fiscal=require('./fiscal');
+const ca=f.createConfig('steam'),cb=f.createConfig('steam'),a0=f.identity(ca),b0=f.identity(cb);ca.peers[b0.authority]=b0.publicKey;const a=f.identity(ca);
+const s=f.attach(g.migrate(JSON.parse(fs.readFileSync('fixtures/v14-save.json'))),a),owner='person-iron',b=s.business.accounts.find(b=>b.owner===owner),p=s.citizens.find(p=>p.id===owner);
+const request={id:crypto.randomUUID(),owner,peer:b0.authority,localTown:'iron',remoteTown:'iron',giveGood:'tools',giveQuantity:2,wantGood:'coal',wantQuantity:1,maxLots:2,keep:1};
+const verify=()=>{assert.deepEqual(g.migrate(g.clone(s)),s);assert.equal(fiscal.money(s),s.fiscal.openingMoney);};
+b.tools=5;b.coal=0;p.controlled=false;assert.throws(()=>m.create(s,a,request),/controlled/);p.controlled=true;
+assert.throws(()=>m.create(s,a,{...request,peer:'0'.repeat(64)}),/untrusted/);assert.throws(()=>m.create(s,a,{...request,maxLots:13}),/invalid/);assert.throws(()=>m.create(s,a,{...request,keep:24}),/invalid/);
+const r=m.create(s,a,request);assert.equal(s.version,13);assert.deepEqual(m.create(s,a,request),r);assert.throws(()=>m.create(s,a,{...request,keep:0}),/reused/);assert.throws(()=>m.create(s,a,{...request,id:crypto.randomUUID()}),/one active/);verify();
+m.tick(s,a);assert.equal(r.mandate.offers.length,0);p.controlled=false;s.turn++;m.tick(s,a);assert.equal(b.tools,3);assert.equal(r.mandate.offers.length,1);verify();
+assert.throws(()=>m.revoke(s,request.id),/control/);s.turn++;m.tick(s,a);assert.equal(r.mandate.offers.length,1);const t=r.mandate.offers[0].transfer;f.apply(s,a,{action:'cancel',transfer:t});assert.equal(b.tools,5);m.tick(s,a);assert.equal(r.mandate.offers.length,2);assert.equal(b.tools,3);m.tick(s,a);assert.equal(r.mandate.offers.length,2);verify();
+f.apply(s,a,{action:'cancel',transfer:r.mandate.offers[1].transfer});s.turn++;m.tick(s,a);assert.equal(b.tools,5);assert.equal(m.report(s,a).entries[0].remainingLots,0);p.controlled=true;
+const next=m.create(s,a,{...request,id:crypto.randomUUID(),keep:4});s.turn++;m.tick(s,a);assert.equal(next.mandate.offers.length,0);assert.equal(m.report(s,a).entries[1].readiness,'insufficient export stock above reserve');
+b.tools=6;b.coal=24;m.tick(s,a);assert.equal(next.mandate.offers.length,0);assert.equal(m.report(s,a).entries[1].readiness,'insufficient import storage');m.revoke(s,next.mandate.id);b.coal=0;s.turn++;m.tick(s,a);assert.equal(next.mandate.offers.length,0);verify();
+const extra=m.create(s,a,{...request,id:crypto.randomUUID(),keep:0});b.tools=2;s.turn++;m.tick(s,a);assert.equal(extra.mandate.offers.length,1);m.revoke(s,extra.mandate.id);const outstanding=extra.mandate.offers[0].transfer;assert.equal(s.federation.transfers[outstanding].status,'offered');f.apply(s,a,{action:'cancel',transfer:outstanding});assert.equal(b.tools,2);
+const closing=m.create(s,a,{...request,id:crypto.randomUUID(),keep:0});b.tools=0;assert(g.dispatch(s,{id:'close-test',actor:'citizen',type:'close-workshop',citizen:owner}).ok);assert(closing.mandate.revoked);verify();
+const broken=g.clone(s);broken.mandates.entries[0].offers[0].transfer='missing';assert.throws(()=>g.migrate(broken),/mandate/);
+console.log('PASS: consent, exact replay, untrusted peer, lifetime budget including cancellation, pending limit, reserve and storage, revocation with outstanding offer, business closure, invalid-save rejection, fixed money');

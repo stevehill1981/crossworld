@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Life in Haven | Crossworld</title>
+<style>body{font:16px system-ui,sans-serif;background:#f3eee5;color:#34332d;max-width:700px;margin:2rem auto;padding:0 1rem}section{background:white;border:1px solid #d5cbbb;padding:1rem;margin:1rem 0;border-radius:10px}button,select{font:inherit;padding:.5rem;margin:.2rem;max-width:100%}button{cursor:pointer}h1,h2{margin-top:0}dl{display:grid;grid-template-columns:1fr 1fr;gap:.35rem}dd{margin:0;font-weight:600}li{margin:.4rem 0}#status{overflow-wrap:anywhere}</style></head>
+<body><a href="/">Haven Cooperative</a><h1>Life in Haven</h1><p>Choose a life in the settlement. Your work contributes directly to the shared stores. You can release control whenever you wish; the settlement does not need you to be online.</p>
+<section><h2>Your resident</h2><label>Resident <select id="resident"></select></label><h3 id="name"></h3><dl id="details"></dl><button id="take">Take control</button><button id="release">Release control</button><label>Occupation <select id="job"><option value="fish">Fishing</option><option value="salvage">Salvaging</option><option value="forge">Forging</option></select></label><button id="choose">Choose occupation</button><p>Fishing provides food, salvage provides coal, and forging uses coal to make tools. Your chosen occupation will not be overridden by the cooperative planner while you are in control.</p></section>
+<section><h2>Settlement</h2><p id="settlement"></p><button id="tick">Advance one week for everyone</button><button id="refresh">Refresh</button><p id="status" role="status">Loading...</p></section>
+<section><h2>Personal history</h2><p id="history"></p><ul id="events"></ul></section>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);let snapshot,busy=false,pending=null;
+const names={fish:'Fishing',salvage:'Salvaging',forge:'Forging'};
+function render(){const s=snapshot,p=s.people.find(p=>p.id===$('resident').value);if(!p)return;
+$('name').textContent=p.name;$('job').value=p.job;
+const fields=[['Control',p.controlled?'Player':'Cooperative'],['Occupation',names[p.job]],['Meals',`${p.meals}/${p.weeks}`],['Hunger',p.hunger],['Missed meals',p.missed],['Units contributed',p.produced]];
+$('details').replaceChildren(...fields.flatMap(([key,value])=>{const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=key;dd.textContent=value;return [dt,dd]}));
+$('take').disabled=p.controlled;$('release').disabled=!p.controlled;$('choose').disabled=!p.controlled;
+$('settlement').textContent=`Week ${s.week} · Food ${s.stock.food} · Coal ${s.stock.coal} · Tools ${s.stock.tools} · ${s.planning} planning · ${s.breakwater?'Storm protection':'No storm protection'}`;
+$('history').textContent=`Personal records begin in week ${s.individualHistory.sinceWeek}. Production totals count units of different goods, not money or a score.`;
+$('events').replaceChildren(...s.events.filter(e=>e.residents?.[p.id]).slice(-12).reverse().map(e=>{const r=e.residents[p.id],li=document.createElement('li');li.textContent=`Week ${e.week}: ${names[r.job]}, contributed ${r.produced} units, ${r.ate?'ate':'missed a meal'}${e.storm?' · storm':''}`;return li;}));}
+async function refresh(){const response=await fetch('/state');if(!response.ok)throw Error('Cannot read settlement');snapshot=await response.json();const selected=$('resident').value;$('resident').replaceChildren(...snapshot.people.map(p=>new Option(p.name,p.id)));if(snapshot.people.some(p=>p.id===selected))$('resident').value=selected;render();}
+async function send(actor,type,fields={}){if(busy)return;busy=true;const intent={actor,type,...fields},key=JSON.stringify(intent);if(!pending||pending.key!==key)pending={key,id:crypto.randomUUID()};
+try{const r=await fetch('/command',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...intent,id:pending.id})});const result=await r.json();if(!r.ok||!result.ok)throw Error(result.error||'Command failed');pending=null;await refresh();$('status').textContent='Done';}catch(e){$('status').textContent=e.message;}finally{busy=false;}}
+$('resident').onchange=render;$('take').onclick=()=>send('resident','take-control',{resident:$('resident').value});$('release').onclick=()=>send('resident','release',{resident:$('resident').value});$('choose').onclick=()=>send('resident','choose-job',{resident:$('resident').value,job:$('job').value});$('tick').onclick=()=>send('cooperative','tick');$('refresh').onclick=()=>refresh().catch(e=>$('status').textContent=e.message);refresh().then(()=>$('status').textContent='Ready').catch(e=>$('status').textContent=e.message);
+</script></body></html>

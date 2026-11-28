@@ -1,0 +1,1174 @@
+{
+  "version": 15,
+  "turn": 4,
+  "seq": 74,
+  "events": [
+    {
+      "seq": 1,
+      "turn": 0,
+      "type": "citizens.initialized",
+      "data": {
+        "count": 3
+      }
+    },
+    {
+      "seq": 2,
+      "turn": 0,
+      "type": "command.accepted",
+      "data": {
+        "command": {
+          "id": "fixture-1",
+          "actor": "citizen",
+          "type": "take-control",
+          "citizen": "person-iron"
+        }
+      }
+    },
+    {
+      "seq": 3,
+      "turn": 0,
+      "type": "command.accepted",
+      "data": {
+        "command": {
+          "id": "fixture-2",
+          "actor": "citizen",
+          "type": "choose-job",
+          "citizen": "person-iron",
+          "job": "coal"
+        }
+      }
+    },
+    {
+      "seq": 4,
+      "turn": 0,
+      "type": "command.accepted",
+      "data": {
+        "command": {
+          "id": "fixture-3",
+          "actor": "rail",
+          "type": "build",
+          "a": "iron",
+          "b": "mill",
+          "good": "food"
+        }
+      }
+    },
+    {
+      "seq": 5,
+      "turn": 1,
+      "type": "citizen.work",
+      "data": {
+        "citizen": "person-iron",
+        "town": "iron",
+        "good": "coal",
+        "wage": 4,
+        "produced": 2
+      }
+    },
+    {
+      "seq": 6,
+      "turn": 1,
+      "type": "citizen.work",
+      "data": {
+        "citizen": "person-mill",
+        "town": "mill",
+        "good": "food",
+        "wage": 3,
+        "produced": 2
+      }
+    },
+    {
+      "seq": 7,
+      "turn": 1,
+      "type": "citizen.work",
+      "data": {
+        "citizen": "person-ash",
+        "town": "ash",
+        "good": "tools",
+        "wage": 5,
+        "produced": 2
+      }
+    },
+    {
+      "seq": 8,
+      "turn": 1,
+      "type": "shipment",
+      "data": {
+        "from": "mill",
+        "to": "iron",
+        "good": "food",
+        "quantity": 10,
+        "carrier": "rail"
+      }
+    },
+    {
+      "seq": 9,
+      "turn": 1,
+      "type": "citizen.meal",
+      "data": {
+        "citizen": "person-iron",
+        "town": "iron",
+        "price": 1
+      }
+    },
+    {
+      "seq": 10,
+      "turn": 1,
+      "type": "growth",
+      "data": {
+        "town": "iron",
+        "pop": 13
+      }
+    },
+    {
+      "seq": 11,
+      "turn": 1,
+      "type": "citizen.meal",
+      "data": {
+        "citizen": "person-mill",
+        "town": "mill",
+        "price": 1
+      }
+    },
+    {
+      "seq": 12,
+      "turn": 1,
+      "type": "growth",
+      "data": {
+        "town": "mill",
+        "pop": 13
+      }
+    },
+    {
+      "seq": 13,
+      "turn": 1,
+      "type": "citizen.home-rented",
+      "data": {
+        "citizen": "person-mill",
+        "town": "mill",
+        "mode": "autonomous"
+      }
+    },
+    {
+      "seq": 14,
+      "turn": 1,
+      "type": "citizen.meal",
+      "data": {
+        "citizen": "person-ash",
+        "town": "ash",
+        "price": 2
+      }
+    },
+    {
+      "seq": 15,
+      "turn": 1,
+      "type": "growth",
+      "data": {
+        "town": "ash",
+        "pop": 13
+      }
+    },
+    {
+      "seq": 16,
+      "turn": 1,
+      "type": "command.accepted",
+      "data": {
+        "command": {
+          "id": "fixture-4",
+          "actor": "clock",
+          "type": "advance"
+        }
+      }
+    },
+    {
+      "seq": 17,
+      "turn": 2,
+      "type": "citizen.work",
+      "data": {
+        "citizen": "person-iron",
+        "town": "iron",
+        "good": "coal",
+        "wage": 4,
+        "produced": 2
+      }
+    },
+    {
+      "seq": 18,
+      "turn": 2,
+      "type": "citizen.work",
+      "data": {
+        "citizen": "person-mill",
+        "town": "mill",
+        "good": "food",
+        "wage": 3,
+        "produced": 2
+      }
+    },
+    {
+      "seq": 19,
+      "turn": 2,
+      "type": "citizen.work",
+      "data": {
+        "citizen": "person-ash",
+        "town": "ash",
+        "good": "tools",
+        "wage": 5,
+        "produced": 2
+      }
+    },
+    {
+      "seq": 20,
+      "turn": 2,
+      "type": "shipment",
+      "data": {
+        "from": "mill",
+        "to": "iron",
+        "good": "food",
+        "quantity": 10,
+        "carrier": "rail"
+      }
+    },
+    {
+      "seq": 21,
+      "turn": 2,
+      "type": "citizen.meal",
+      "data": {
+        "citizen": "person-iron",
+        "town": "iron",
+        "price": 1
+      }
+    },
+    {
+      "seq": 22,
+      "turn": 2,
+      "type": "growth",
+      "data": {
+        "town": "iron",
+        "pop": 14
+      }
+    },
+    {
+      "seq": 23,
+      "turn": 2,
+      "type": "citizen.meal",
+      "data": {
+        "citizen": "person-mill",
+        "town": "mill",
+        "price": 1
+      }
+    },
+    {
+      "seq": 24,
+      "turn": 2,
+      "type": "growth",
+      "data": {
+        "town": "mill",
+        "pop": 14
+      }
+    },
+    {
+      "seq": 25,
+      "turn": 2,
+      "type": "citizen.rent-paid",
+      "data": {
+        "citizen": "person-mill",
+        "town": "mill",
+        "amount": 2
+      }
+    },
+    {
+      "seq": 26,
+      "turn": 2,
+      "type": "citizen.meal",
+      "data": {
+        "citizen": "person-ash",
+        "town": "ash",
+        "price": 2
+      }
+    },
+    {
+      "seq": 27,
+      "turn": 2,
+      "type": "growth",
+      "data": {
+        "town": "ash",
+        "pop": 14
+      }
+    },
+    {
+      "seq": 28,
+      "turn": 2,
+      "type": "command.accepted",
+      "data": {
+        "command": {
+          "id": "fixture-5",
+          "actor": "clock",
+          "type": "advance"
+        }
+      }
+    },
+    {
+      "seq": 29,
+      "turn": 3,
+      "type": "citizen.work",
+      "data": {
+        "citizen": "person-iron",
+        "town": "iron",
+        "good": "coal",
+        "wage": 4,
+        "produced": 2
+      }
+    },
+    {
+      "seq": 30,
+      "turn": 3,
+      "type": "citizen.work",
+      "data": {
+        "citizen": "person-mill",
+        "town": "mill",
+        "good": "food",
+        "wage": 3,
+        "produced": 2
+      }
+    },
+    {
+      "seq": 31,
+      "turn": 3,
+      "type": "citizen.work",
+      "data": {
+        "citizen": "person-ash",
+        "town": "ash",
+        "good": "tools",
+        "wage": 5,
+        "produced": 2
+      }
+    },
+    {
+      "seq": 32,
+      "turn": 3,
+      "type": "shipment",
+      "data": {
+        "from": "mill",
+        "to": "iron",
+        "good": "food",
+        "quantity": 10,
+        "carrier": "rail"
+      }
+    },
+    {
+      "seq": 33,
+      "turn": 3,
+      "type": "citizen.meal",
+      "data": {
+        "citizen": "person-iron",
+        "town": "iron",
+        "price": 1
+      }
+    },
+    {
+      "seq": 34,
+      "turn": 3,
+      "type": "growth",
+      "data": {
+        "town": "iron",
+        "pop": 15
+      }
+    },
+    {
+      "seq": 35,
+      "turn": 3,
+      "type": "citizen.meal",
+      "data": {
+        "citizen": "person-mill",
+        "town": "mill",
+        "price": 1
+      }
+    },
+    {
+      "seq": 36,
+      "turn": 3,
+      "type": "growth",
+      "data": {
+        "town": "mill",
+        "pop": 15
+      }
+    },
+    {
+      "seq": 37,
+      "turn": 3,
+      "type": "citizen.rent-paid",
+      "data": {
+        "citizen": "person-mill",
+        "town": "mill",
+        "amount": 2
+      }
+    },
+    {
+      "seq": 38,
+      "turn": 3,
+      "type": "citizen.meal",
+      "data": {
+        "citizen": "person-ash",
+        "town": "ash",
+        "price": 2
+      }
+    },
+    {
+      "seq": 39,
+      "turn": 3,
+      "type": "growth",
+      "data": {
+        "town": "ash",
+        "pop": 15
+      }
+    },
+    {
+      "seq": 40,
+      "turn": 3,
+      "type": "command.accepted",
+      "data": {
+        "command": {
+          "id": "fixture-6",
+          "actor": "clock",
+          "type": "advance"
+        }
+      }
+    },
+    {
+      "seq": 41,
+      "turn": 4,
+      "type": "citizen.work",
+      "data": {
+        "citizen": "person-iron",
+        "town": "iron",
+        "good": "coal",
+        "wage": 4,
+        "produced": 2
+      }
+    },
+    {
+      "seq": 42,
+      "turn": 4,
+      "type": "citizen.work",
+      "data": {
+        "citizen": "person-mill",
+        "town": "mill",
+        "good": "food",
+        "wage": 3,
+        "produced": 2
+      }
+    },
+    {
+      "seq": 43,
+      "turn": 4,
+      "type": "citizen.work",
+      "data": {
+        "citizen": "person-ash",
+        "town": "ash",
+        "good": "tools",
+        "wage": 5,
+        "produced": 2
+      }
+    },
+    {
+      "seq": 44,
+      "turn": 4,
+      "type": "shipment",
+      "data": {
+        "from": "mill",
+        "to": "iron",
+        "good": "food",
+        "quantity": 5,
+        "carrier": "rail"
+      }
+    },
+    {
+      "seq": 45,
+      "turn": 4,
+      "type": "citizen.meal",
+      "data": {
+        "citizen": "person-iron",
+        "town": "iron",
+        "price": 1
+      }
+    },
+    {
+      "seq": 46,
+      "turn": 4,
+      "type": "growth",
+      "data": {
+        "town": "iron",
+        "pop": 16
+      }
+    },
+    {
+      "seq": 47,
+      "turn": 4,
+      "type": "citizen.meal",
+      "data": {
+        "citizen": "person-mill",
+        "town": "mill",
+        "price": 1
+      }
+    },
+    {
+      "seq": 48,
+      "turn": 4,
+      "type": "growth",
+      "data": {
+        "town": "mill",
+        "pop": 16
+      }
+    },
+    {
+      "seq": 49,
+      "turn": 4,
+      "type": "citizen.rent-paid",
+      "data": {
+        "citizen": "person-mill",
+        "town": "mill",
+        "amount": 2
+      }
+    },
+    {
+      "seq": 50,
+      "turn": 4,
+      "type": "citizen.meal",
+      "data": {
+        "citizen": "person-ash",
+        "town": "ash",
+        "price": 2
+      }
+    },
+    {
+      "seq": 51,
+      "turn": 4,
+      "type": "growth",
+      "data": {
+        "town": "ash",
+        "pop": 16
+      }
+    },
+    {
+      "seq": 52,
+      "turn": 4,
+      "type": "command.accepted",
+      "data": {
+        "command": {
+          "id": "fixture-7",
+          "actor": "clock",
+          "type": "advance"
+        }
+      }
+    },
+    {
+      "seq": 53,
+      "turn": 4,
+      "type": "citizen.workshop-opened",
+      "data": {
+        "citizen": "person-iron",
+        "town": "iron",
+        "cost": 12,
+        "tools": 1,
+        "mode": "player"
+      }
+    },
+    {
+      "seq": 54,
+      "turn": 4,
+      "type": "command.accepted",
+      "data": {
+        "command": {
+          "id": "fixture-8",
+          "actor": "citizen",
+          "type": "open-workshop",
+          "citizen": "person-iron"
+        }
+      }
+    },
+    {
+      "seq": 55,
+      "turn": 4,
+      "type": "fiscal.enabled",
+      "data": {
+        "profile": "circular/1",
+        "openingMoney": 593
+      }
+    },
+    {
+      "seq": 56,
+      "turn": 4,
+      "type": "command.accepted",
+      "data": {
+        "command": {
+          "id": "fixture-9",
+          "actor": "treasury",
+          "type": "enable-circular"
+        }
+      }
+    },
+    {
+      "seq": 57,
+      "turn": 4,
+      "type": "labour.enabled",
+      "data": {
+        "profile": "labour/1"
+      }
+    },
+    {
+      "seq": 58,
+      "turn": 4,
+      "type": "command.accepted",
+      "data": {
+        "command": {
+          "id": "fixture-10",
+          "actor": "labour",
+          "type": "enable"
+        }
+      }
+    },
+    {
+      "seq": 59,
+      "turn": 4,
+      "type": "employment.enabled",
+      "data": {
+        "profile": "employment/1"
+      }
+    },
+    {
+      "seq": 60,
+      "turn": 4,
+      "type": "command.accepted",
+      "data": {
+        "command": {
+          "id": "fixture-11",
+          "actor": "employment",
+          "type": "enable"
+        }
+      }
+    },
+    {
+      "seq": 61,
+      "turn": 4,
+      "type": "employment.posted",
+      "data": {
+        "owner": "person-iron",
+        "town": "iron",
+        "wage": 3
+      }
+    },
+    {
+      "seq": 62,
+      "turn": 4,
+      "type": "command.accepted",
+      "data": {
+        "command": {
+          "id": "fixture-12",
+          "actor": "employment",
+          "type": "post-job",
+          "citizen": "person-iron",
+          "wage": 3
+        }
+      }
+    },
+    {
+      "seq": 63,
+      "turn": 4,
+      "type": "business.enabled",
+      "data": {
+        "profile": "business/1"
+      }
+    },
+    {
+      "seq": 64,
+      "turn": 4,
+      "type": "command.accepted",
+      "data": {
+        "command": {
+          "id": "v11-fixture-enable-business",
+          "actor": "business",
+          "type": "enable"
+        }
+      }
+    },
+    {
+      "seq": 65,
+      "turn": 4,
+      "type": "market.enabled",
+      "data": {
+        "profile": "peer-market/1"
+      }
+    },
+    {
+      "seq": 66,
+      "turn": 4,
+      "type": "command.accepted",
+      "data": {
+        "command": {
+          "id": "fixture-v12-enable",
+          "actor": "market",
+          "type": "enable"
+        }
+      }
+    },
+    {
+      "seq": 67,
+      "turn": 4,
+      "type": "freight.enabled",
+      "data": {
+        "profile": "private-freight/1"
+      }
+    },
+    {
+      "seq": 68,
+      "turn": 4,
+      "type": "command.accepted",
+      "data": {
+        "command": {
+          "id": "fixture-v13-enable",
+          "actor": "freight",
+          "type": "enable"
+        }
+      }
+    },
+    {
+      "seq": 69,
+      "turn": 4,
+      "type": "shipments.enabled",
+      "data": {
+        "profile": "shipment-contracts/1"
+      }
+    },
+    {
+      "seq": 70,
+      "turn": 4,
+      "type": "command.accepted",
+      "data": {
+        "command": {
+          "id": "fixture-v14-shipments",
+          "actor": "shipments",
+          "type": "enable"
+        }
+      }
+    },
+    {
+      "seq": 71,
+      "turn": 4,
+      "type": "purchase.created",
+      "data": {
+        "id": "3929e6bf-3879-4f5f-a5a0-2e3fdcaa5098",
+        "owner": "person-iron"
+      }
+    },
+    {
+      "seq": 72,
+      "turn": 4,
+      "type": "federation.accepted",
+      "data": {
+        "transfer": "5c1022694cd89608e4b7a590da7db2d7efa22b46c3b31c19e0fd4e07b18fdd77:6cf936ff-b91f-4dd0-84d4-45dde0455145",
+        "terms": {
+          "id": "6cf936ff-b91f-4dd0-84d4-45dde0455145",
+          "seller": "5c1022694cd89608e4b7a590da7db2d7efa22b46c3b31c19e0fd4e07b18fdd77",
+          "buyer": "00fca5d446a68b1ed7be4fa2ea5f58263248d55351598ef277e7cf856aa67be5",
+          "give": {
+            "town": "iron",
+            "good": "coal",
+            "quantity": 1
+          },
+          "want": {
+            "town": "iron",
+            "good": "tools",
+            "quantity": 1
+          }
+        }
+      }
+    },
+    {
+      "seq": 73,
+      "turn": 4,
+      "type": "purchase.accepted",
+      "data": {
+        "id": "3929e6bf-3879-4f5f-a5a0-2e3fdcaa5098",
+        "transfer": "5c1022694cd89608e4b7a590da7db2d7efa22b46c3b31c19e0fd4e07b18fdd77:6cf936ff-b91f-4dd0-84d4-45dde0455145"
+      }
+    },
+    {
+      "seq": 74,
+      "turn": 4,
+      "type": "federation.finished",
+      "data": {
+        "transfer": "5c1022694cd89608e4b7a590da7db2d7efa22b46c3b31c19e0fd4e07b18fdd77:6cf936ff-b91f-4dd0-84d4-45dde0455145",
+        "terms": {
+          "id": "6cf936ff-b91f-4dd0-84d4-45dde0455145",
+          "seller": "5c1022694cd89608e4b7a590da7db2d7efa22b46c3b31c19e0fd4e07b18fdd77",
+          "buyer": "00fca5d446a68b1ed7be4fa2ea5f58263248d55351598ef277e7cf856aa67be5",
+          "give": {
+            "town": "iron",
+            "good": "coal",
+            "quantity": 1
+          },
+          "want": {
+            "town": "iron",
+            "good": "tools",
+            "quantity": 1
+          }
+        }
+      }
+    }
+  ],
+  "receipts": {
+    "fixture-1": {
+      "ok": true,
+      "seq": 2
+    },
+    "fixture-2": {
+      "ok": true,
+      "seq": 3
+    },
+    "fixture-3": {
+      "ok": true,
+      "seq": 4
+    },
+    "fixture-4": {
+      "ok": true,
+      "seq": 16
+    },
+    "fixture-5": {
+      "ok": true,
+      "seq": 28
+    },
+    "fixture-6": {
+      "ok": true,
+      "seq": 40
+    },
+    "fixture-7": {
+      "ok": true,
+      "seq": 52
+    },
+    "fixture-8": {
+      "ok": true,
+      "seq": 54
+    },
+    "fixture-9": {
+      "ok": true,
+      "seq": 56
+    },
+    "fixture-10": {
+      "ok": true,
+      "seq": 58
+    },
+    "fixture-11": {
+      "ok": true,
+      "seq": 60
+    },
+    "fixture-12": {
+      "ok": true,
+      "seq": 62
+    },
+    "v11-fixture-enable-business": {
+      "ok": true,
+      "seq": 64
+    },
+    "fixture-v12-enable": {
+      "ok": true,
+      "seq": 66
+    },
+    "fixture-v13-enable": {
+      "ok": true,
+      "seq": 68
+    },
+    "fixture-v14-shipments": {
+      "ok": true,
+      "seq": 70
+    }
+  },
+  "worlds": [
+    {
+      "id": "steam",
+      "year": 1880,
+      "week": 4,
+      "rate": 1
+    }
+  ],
+  "towns": [
+    {
+      "id": "iron",
+      "name": "Ironbridge",
+      "world": "steam",
+      "pop": 16,
+      "cash": 10,
+      "stock": {
+        "food": 25,
+        "coal": 81,
+        "tools": 9
+      },
+      "industry": {
+        "food": 0,
+        "coal": 3,
+        "tools": 0
+      },
+      "housing": 1,
+      "household": {
+        "cash": 3,
+        "wage": 1,
+        "payroll": 0,
+        "purchases": 0,
+        "contracts": 0,
+        "maintenance": 0,
+        "last": null
+      },
+      "labour": {
+        "priority": "food",
+        "last": null
+      }
+    },
+    {
+      "id": "mill",
+      "name": "Millford",
+      "world": "steam",
+      "pop": 16,
+      "cash": 140,
+      "stock": {
+        "food": 35,
+        "coal": 1,
+        "tools": 10
+      },
+      "industry": {
+        "food": 3,
+        "coal": 0,
+        "tools": 0
+      },
+      "housing": 1,
+      "household": {
+        "cash": 46,
+        "wage": 1,
+        "payroll": 0,
+        "purchases": 0,
+        "contracts": 0,
+        "maintenance": 0,
+        "last": null
+      },
+      "labour": {
+        "priority": "food",
+        "last": null
+      }
+    },
+    {
+      "id": "ash",
+      "name": "Ashwick",
+      "world": "steam",
+      "pop": 16,
+      "cash": 80,
+      "stock": {
+        "food": 14,
+        "coal": 25,
+        "tools": 42
+      },
+      "industry": {
+        "food": 1,
+        "coal": 1,
+        "tools": 1
+      },
+      "housing": 1,
+      "household": {
+        "cash": 26,
+        "wage": 1,
+        "payroll": 0,
+        "purchases": 0,
+        "contracts": 0,
+        "maintenance": 0,
+        "last": null
+      },
+      "labour": {
+        "priority": "food",
+        "last": null
+      }
+    }
+  ],
+  "rail": 150,
+  "merchant": 100,
+  "routes": [
+    {
+      "a": "iron",
+      "b": "mill",
+      "good": "food"
+    }
+  ],
+  "gate": false,
+  "citizens": [
+    {
+      "id": "person-iron",
+      "name": "Ada",
+      "town": "iron",
+      "cash": 8,
+      "job": "coal",
+      "controlled": true,
+      "hunger": 0,
+      "meals": 4,
+      "worked": 4,
+      "lastJob": "coal",
+      "home": null,
+      "housedWeeks": 0,
+      "goal": "security",
+      "workshop": "iron",
+      "businessWeeks": 0,
+      "businessProfit": 0
+    },
+    {
+      "id": "person-mill",
+      "name": "Thomas",
+      "town": "mill",
+      "cash": 10,
+      "job": "auto",
+      "controlled": false,
+      "hunger": 0,
+      "meals": 4,
+      "worked": 4,
+      "lastJob": "food",
+      "home": "mill",
+      "housedWeeks": 3,
+      "goal": "home",
+      "workshop": null,
+      "businessWeeks": 0,
+      "businessProfit": 0
+    },
+    {
+      "id": "person-ash",
+      "name": "Ellen",
+      "town": "ash",
+      "cash": 20,
+      "job": "auto",
+      "controlled": false,
+      "hunger": 0,
+      "meals": 4,
+      "worked": 4,
+      "lastJob": "tools",
+      "home": null,
+      "housedWeeks": 0,
+      "goal": "enterprise",
+      "workshop": null,
+      "businessWeeks": 0,
+      "businessProfit": 0
+    }
+  ],
+  "fiscal": {
+    "profile": "circular/1",
+    "openingMoney": 593,
+    "enabledTurn": 4
+  },
+  "labour": {
+    "profile": "labour/1",
+    "enabledTurn": 4
+  },
+  "employment": {
+    "profile": "employment/1",
+    "enabledTurn": 4,
+    "offers": [
+      {
+        "owner": "person-iron",
+        "town": "iron",
+        "wage": 3,
+        "worker": null,
+        "batches": 0,
+        "paid": 0,
+        "last": null
+      }
+    ]
+  },
+  "business": {
+    "profile": "business/1",
+    "enabledTurn": 4,
+    "accounts": [
+      {
+        "owner": "person-iron",
+        "town": "iron",
+        "cash": 0,
+        "coal": 1,
+        "tools": 2,
+        "contributed": 0,
+        "withdrawn": 0,
+        "inputs": 0,
+        "revenue": 0,
+        "payroll": 0,
+        "batches": 0,
+        "automatic": false,
+        "specialty": "forge",
+        "listing": null
+      }
+    ]
+  },
+  "market": {
+    "profile": "peer-market/1",
+    "enabledTurn": 4
+  },
+  "freight": {
+    "profile": "private-freight/1",
+    "enabledTurn": 4,
+    "lines": []
+  },
+  "shipments": {
+    "profile": "shipment-contracts/1",
+    "enabledTurn": 4,
+    "contracts": []
+  },
+  "federation": {
+    "authority": "00fca5d446a68b1ed7be4fa2ea5f58263248d55351598ef277e7cf856aa67be5",
+    "transfers": {
+      "5c1022694cd89608e4b7a590da7db2d7efa22b46c3b31c19e0fd4e07b18fdd77:6cf936ff-b91f-4dd0-84d4-45dde0455145": {
+        "privateOwner": "person-iron",
+        "terms": {
+          "id": "6cf936ff-b91f-4dd0-84d4-45dde0455145",
+          "seller": "5c1022694cd89608e4b7a590da7db2d7efa22b46c3b31c19e0fd4e07b18fdd77",
+          "buyer": "00fca5d446a68b1ed7be4fa2ea5f58263248d55351598ef277e7cf856aa67be5",
+          "give": {
+            "town": "iron",
+            "good": "coal",
+            "quantity": 1
+          },
+          "want": {
+            "town": "iron",
+            "good": "tools",
+            "quantity": 1
+          }
+        },
+        "status": "finished",
+        "offer": {
+          "payload": "eyJwcm90b2NvbCI6ImdjcC1mZWRlcmF0aW9uLzEiLCJraW5kIjoib2ZmZXIiLCJ0ZXJtcyI6eyJpZCI6IjZjZjkzNmZmLWI5MWYtNGRkMC04NGQ0LTQ1ZGRlMDQ1NTE0NSIsInNlbGxlciI6IjVjMTAyMjY5NGNkODk2MDhlNGI3YTU5MGRhN2RiMmQ3ZWZhMjJiNDZjM2IzMWMxOWUwZmQ0ZTA3YjE4ZmRkNzciLCJidXllciI6IjAwZmNhNWQ0NDZhNjhiMWVkN2JlNGZhMmVhNWY1ODI2MzI0OGQ1NTM1MTU5OGVmMjc3ZTdjZjg1NmFhNjdiZTUiLCJnaXZlIjp7InRvd24iOiJpcm9uIiwiZ29vZCI6ImNvYWwiLCJxdWFudGl0eSI6MX0sIndhbnQiOnsidG93biI6Imlyb24iLCJnb29kIjoidG9vbHMiLCJxdWFudGl0eSI6MX19fQ",
+          "signature": "BgG5N6_ibqwkd7Ih2dWI9Lv7vCHFnx7sbeBnVsqZJf89kvxo-Vgey9Au12emh2VtyKa0pwaK62mTnTQICN0LAw"
+        },
+        "accept": {
+          "payload": "eyJwcm90b2NvbCI6ImdjcC1mZWRlcmF0aW9uLzEiLCJraW5kIjoiYWNjZXB0IiwidGVybXMiOnsiaWQiOiI2Y2Y5MzZmZi1iOTFmLTRkZDAtODRkNC00NWRkZTA0NTUxNDUiLCJzZWxsZXIiOiI1YzEwMjI2OTRjZDg5NjA4ZTRiN2E1OTBkYTdkYjJkN2VmYTIyYjQ2YzNiMzFjMTllMGZkNGUwN2IxOGZkZDc3IiwiYnV5ZXIiOiIwMGZjYTVkNDQ2YTY4YjFlZDdiZTRmYTJlYTVmNTgyNjMyNDhkNTUzNTE1OThlZjI3N2U3Y2Y4NTZhYTY3YmU1IiwiZ2l2ZSI6eyJ0b3duIjoiaXJvbiIsImdvb2QiOiJjb2FsIiwicXVhbnRpdHkiOjF9LCJ3YW50Ijp7InRvd24iOiJpcm9uIiwiZ29vZCI6InRvb2xzIiwicXVhbnRpdHkiOjF9fX0",
+          "signature": "XfsPkDdGCScpqb2o28D2BCgnjHhzUDsv4-OE8YR6gALEgyxjrvMB6ZoVl2KopaV5g-DeOXTFDgwgEHwcoYvnCQ"
+        },
+        "purchaseMandate": "3929e6bf-3879-4f5f-a5a0-2e3fdcaa5098",
+        "commit": {
+          "payload": "eyJwcm90b2NvbCI6ImdjcC1mZWRlcmF0aW9uLzEiLCJraW5kIjoiY29tbWl0IiwidGVybXMiOnsiaWQiOiI2Y2Y5MzZmZi1iOTFmLTRkZDAtODRkNC00NWRkZTA0NTUxNDUiLCJzZWxsZXIiOiI1YzEwMjI2OTRjZDg5NjA4ZTRiN2E1OTBkYTdkYjJkN2VmYTIyYjQ2YzNiMzFjMTllMGZkNGUwN2IxOGZkZDc3IiwiYnV5ZXIiOiIwMGZjYTVkNDQ2YTY4YjFlZDdiZTRmYTJlYTVmNTgyNjMyNDhkNTUzNTE1OThlZjI3N2U3Y2Y4NTZhYTY3YmU1IiwiZ2l2ZSI6eyJ0b3duIjoiaXJvbiIsImdvb2QiOiJjb2FsIiwicXVhbnRpdHkiOjF9LCJ3YW50Ijp7InRvd24iOiJpcm9uIiwiZ29vZCI6InRvb2xzIiwicXVhbnRpdHkiOjF9fX0",
+          "signature": "qNJtuzETqXsfhD641tv69eTt1WZFawVCWnWhT6WLqoTpQHLe_TjgHwFqs6xWZlrNQmusMeDF6LHRQ3C63xJRAg"
+        }
+      }
+    }
+  },
+  "purchases": {
+    "profile": "gcp-purchase-mandates/1",
+    "entries": [
+      {
+        "id": "3929e6bf-3879-4f5f-a5a0-2e3fdcaa5098",
+        "owner": "person-iron",
+        "peer": "5c1022694cd89608e4b7a590da7db2d7efa22b46c3b31c19e0fd4e07b18fdd77",
+        "localTown": "iron",
+        "remoteTown": "iron",
+        "giveGood": "tools",
+        "wantGood": "coal",
+        "giveQuantity": 2,
+        "wantQuantity": 1,
+        "keep": 0,
+        "maxLots": 2,
+        "targetStock": 2,
+        "revoked": false,
+        "transfers": [
+          "5c1022694cd89608e4b7a590da7db2d7efa22b46c3b31c19e0fd4e07b18fdd77:6cf936ff-b91f-4dd0-84d4-45dde0455145"
+        ]
+      }
+    ]
+  }
+}

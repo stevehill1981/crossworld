@@ -1,0 +1,45 @@
+'use strict';
+const assert=require('node:assert/strict'),crypto=require('node:crypto'),fs=require('node:fs'),g=require('./engine'),f=require('./federation'),m=require('./mandates'),p=require('./purchases'),d=require('./demand'),fiscal=require('./fiscal');
+const configs=[f.createConfig('steam'),f.createConfig('steam'),f.createConfig('steam')],ident=configs.map(f.identity);
+configs[0].peers[ident[1].authority]=ident[1].publicKey;configs[1].peers[ident[0].authority]=ident[0].publicKey;
+const [seller,buyer,outsider]=configs.map(f.identity),setup=w=>f.attach(g.migrate(JSON.parse(fs.readFileSync('fixtures/v14-save.json'))),w),a=setup(seller),b=setup(buyer),owner='person-iron',firm=s=>s.business.accounts.find(x=>x.owner===owner),person=s=>s.citizens.find(x=>x.id===owner);
+firm(a).tools=9;firm(a).coal=0;firm(b).tools=0;firm(b).coal=5;
+const common={owner,peer:'*',localTown:'iron',remoteTown:'*',keep:1,maxLots:2};
+const sell={...common,id:crypto.randomUUID(),giveGood:'tools',giveQuantity:2,wantGood:'coal',wantQuantity:1,batchLimit:3,importTarget:4,onDemand:true};
+const buy={...common,id:crypto.randomUUID(),giveGood:'coal',giveQuantity:2,wantGood:'tools',wantQuantity:2,targetStock:4,advertiseDemand:true};
+assert.deepEqual(p.demand(b,buyer,seller.authority).requests,[]);
+assert.throws(()=>p.demand(b,buyer,outsider.authority),/trusted/);
+assert.throws(()=>m.create(a,seller,{...sell,onDemand:false}),/invalid/);assert.throws(()=>p.create(b,buyer,{...buy,targetStock:undefined}),/invalid/);
+person(a).controlled=false;assert.throws(()=>m.create(a,seller,sell),/controlled/);person(a).controlled=true;
+person(b).controlled=false;assert.throws(()=>p.create(b,buyer,buy),/controlled/);person(b).controlled=true;
+const sm=m.create(a,seller,sell).mandate, bm=p.create(b,buyer,buy).mandate;
+assert.equal(a.version,20);assert.equal(b.version,20);assert.deepEqual(g.migrate(g.clone(a)),a);assert.deepEqual(g.migrate(g.clone(b)),b);
+assert.throws(()=>m.create(a,seller,{...sell,peer:buyer.authority,remoteTown:'iron'}),/reused/);
+person(a).controlled=false;person(b).controlled=false;
+const [request]=p.demand(b,buyer,seller.authority).requests;assert.deepEqual(p.demand(b,buyer,seller.authority).requests,[request]);
+const t=d.verify(seller,request);assert.deepEqual([t.minImport,t.maxImport,t.maxExport],[2,4,2]);assert(!JSON.stringify(t).includes(owner));
+assert.throws(()=>d.verify(buyer,request),/another/);assert.throws(()=>d.verify(seller,{...request,signature:'aA'}),/signature/);
+assert.equal(m.respond(a,seller,request).status,'no-match');a.turn++;m.tick(a,seller);assert.equal(sm.offers.length,0);
+const before=g.clone(a);const impossible=d.sign(buyer,{...t,id:'a'.repeat(64),maxExport:1,minImport:3});assert.equal(m.respond(a,seller,impossible).status,'no-match');assert.deepEqual(a,before);
+const res=m.respond(a,seller,request);assert.equal(res.status,'offered');const rec=a.federation.transfers[res.transfer];assert.equal(rec.terms.give.quantity,4);assert.equal(rec.terms.want.quantity,2);assert.equal(firm(a).tools,5);
+assert.equal(m.respond(a,seller,request).transfer,res.transfer);assert.equal(sm.offers.length,1);
+assert.throws(()=>m.respond(a,seller,d.sign(buyer,{...t,maxImport:3})),/reused/);
+assert.deepEqual(g.migrate(g.clone(a)),a);const malformed=g.clone(a);delete malformed.mandates.entries[0].offers[0].requestHash;assert.throws(()=>g.migrate(malformed),/mandate/);
+const acc=p.match(b,buyer,rec.offer);assert.equal(acc.status,'accepted');assert.deepEqual(p.demand(b,buyer,seller.authority).requests,[]);
+const commit=f.apply(a,seller,{action:'commit',message:acc.message});f.apply(b,buyer,{action:'finish',message:commit.message});assert.equal(firm(b).tools,4);assert.equal(firm(a).coal,2);assert.deepEqual(p.demand(b,buyer,seller.authority).requests,[]);
+a.turn++;m.tick(a,seller);assert.equal(m.respond(a,seller,request).status,'committed');assert.equal(sm.offers.length,1);
+firm(b).tools=2;b.seq++;const [again]=p.demand(b,buyer,seller.authority).requests;assert.notDeepEqual(again,request);
+person(a).controlled=true;m.revoke(a,sm.id);assert.equal(m.respond(a,seller,again).status,'no-match');person(b).controlled=true;p.revoke(b,bm.id);assert.deepEqual(p.demand(b,buyer,seller.authority).requests,[]);
+for(const s of [a,b]){assert.deepEqual(g.migrate(g.clone(s)),s);assert.equal(fiscal.money(s),s.fiscal.openingMoney);}
+// A single unpinned seller authorization can serve two different independent buyers.
+// A cancelled response is terminal for its request even after another local turn.
+const thirdConfig=configs[2];thirdConfig.peers[seller.authority]=seller.publicKey;
+const third=f.identity(thirdConfig);const fresh=setup(seller);firm(fresh).tools=9;firm(fresh).coal=0;
+const shared=m.create(fresh,seller,{...sell,id:crypto.randomUUID()}).mandate;fresh.turn++;
+const thirdRequest=d.sign(third,{...t,id:'b'.repeat(64),buyer:third.authority});
+assert.throws(()=>m.respond(fresh,seller,thirdRequest),/untrusted/);
+const first=m.respond(fresh,seller,request);f.apply(fresh,seller,{action:'cancel',transfer:first.transfer});assert.equal(firm(fresh).tools,9);
+fresh.turn++;assert.equal(m.respond(fresh,seller,request).status,'cancelled');assert.equal(shared.offers.length,1);
+seller.peers.set(third.authority,third.publicKey);const second=m.respond(fresh,seller,thirdRequest);assert.equal(second.status,'offered');assert.equal(fresh.federation.transfers[second.transfer].terms.buyer,third.authority);assert.equal(shared.offers.length,2);assert.deepEqual(g.migrate(g.clone(fresh)),fresh);
+fresh.turn++;assert.equal(m.respond(fresh,seller,d.sign(third,{...t,id:'c'.repeat(64),buyer:third.authority})).status,'no-match');
+console.log('PASS: explicit opt-in, no unsolicited offer, signed advice, trust, quantity bounds, idempotent response, replay, immutable settlement, revocation, schema 20, two distinct buyers, shared budget, cancellation and monetary conservation');

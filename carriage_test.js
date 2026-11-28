@@ -1,0 +1,22 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),g=require('./engine'),business=require('./business'),fiscal=require('./fiscal'),freight=require('./freight'),shipments=require('./shipments');
+const mine='person-iron',buyer='person-ash',worker='person-mill';
+const person=(s,id)=>s.citizens.find(p=>p.id===id),firm=(s,id)=>business.account(s,person(s,id));
+let n=0;const cmd=(s,actor,type,extra={},id)=>g.dispatch(s,{id:id||`carriage-${++n}`,actor,type,...extra});const ok=r=>assert(r.ok,JSON.stringify(r)),no=r=>assert(!r.ok,JSON.stringify(r));
+const ends={a:'iron',b:'ash'},work=(s,type,extra={},id)=>cmd(s,'freight',type,{...ends,...extra},id);
+function setup(delayed){const s=JSON.parse(fs.readFileSync('fixtures/v12-save.json'));ok(cmd(s,'freight','enable'));if(delayed)ok(cmd(s,'shipments','enable'));ok(cmd(s,'employment','withdraw-job',{citizen:mine}));ok(cmd(s,'market','specialize',{citizen:mine,specialty:'mine'}));ok(cmd(s,'citizen','choose-job',{citizen:mine,job:'workshop'}));ok(cmd(s,'rail','build',{a:'ash',b:'iron',good:'food'}));ok(cmd(s,'citizen','take-control',{citizen:buyer}));ok(cmd(s,'citizen','open-workshop',{citizen:buyer}));ok(cmd(s,'citizen','choose-job',{citizen:buyer,job:'workshop'}));ok(cmd(s,'business','fund',{citizen:buyer,amount:6}));ok(cmd(s,'clock','advance'));
+ const delay=delayed?{shipmentDelay:2}:{};ok(cmd(s,'market','list',{citizen:mine,good:'coal',quantity:2,unitPrice:1,remote:true,...delay}));ok(work(s,'offer',{fee:2,capacity:2,...delay}));
+ // Thomas is an ordinary resident. Use a real travel command to reach the endpoint.
+ if(!person(s,worker).controlled)ok(cmd(s,'citizen','take-control',{citizen:worker}));if(!s.routes.some(r=>[r.a,r.b].includes('mill')&&[r.a,r.b].includes('iron')))ok(cmd(s,'rail','build',{a:'mill',b:'iron',good:'food'}));
+ return s;}
+function check(s){assert.equal(fiscal.money(s),s.fiscal.openingMoney);assert.deepEqual(g.migrate(g.clone(s)),s);}
+for(const delayed of [false,true]){let s=setup(delayed);const delay=delayed?{shipmentDelay:2}:{};
+ no(work(s,'post-work',{wage:3}));assert.equal(s.freight.profile,'private-freight/1');ok(work(s,'post-work',{wage:1},'work-post'));no(work(s,'post-work',{wage:1}));no(work(s,'accept-work',{citizen:worker,offer:'work-post'}));ok(cmd(s,'citizen','travel',{citizen:worker,b:'iron'}));no(work(s,'accept-work',{citizen:worker,offer:'old'}));ok(cmd(s,'citizen','release',{citizen:worker}));no(work(s,'accept-work',{citizen:worker,offer:'work-post'}));ok(cmd(s,'citizen','take-control',{citizen:worker}));ok(work(s,'accept-work',{citizen:worker,offer:'work-post'}));no(work(s,'offer',{fee:0,capacity:2,...delay}));ok(cmd(s,'citizen','release',{citizen:worker}));
+ const quote=freight.quote(s,'iron','ash'),listing=firm(s,mine).listing,terms={citizen:buyer,seller:mine,listing:listing.id,good:'coal',unitPrice:1,quantity:1,freightId:quote.id,freightFee:quote.fee,...delay};const cash=person(s,worker).cash,rail=s.rail;
+ ok(cmd(s,'market','buy',terms,'book-work'));const booked=g.clone(s);ok(cmd(s,'market','buy',terms,'book-work'));assert.deepEqual(s,booked);check(s);
+ if(delayed){assert.equal(person(s,worker).cash,cash);assert.equal(s.rail,rail);assert.equal(shipments.escrow(s),3);assert.equal(shipments.pending(s)[0].worker,worker);assert.equal(shipments.pending(s)[0].unitWage,1);const bad=g.clone(s);bad.shipments.contracts[0].unitWage=3;assert.throws(()=>g.migrate(bad),/Invalid shipment/);const downgrade=g.clone(s);downgrade.freight.profile='private-freight/1';assert.throws(()=>g.migrate(downgrade));
+  ok(cmd(s,'citizen','take-control',{citizen:worker}));ok(work(s,'quit-work',{citizen:worker}));ok(work(s,'withdraw-work'));ok(work(s,'close'));s=g.migrate(g.clone(s));ok(cmd(s,'clock','advance'));assert.equal(s.events.filter(e=>e.type==='carriage.paid').length,0);s=g.migrate(g.clone(s));ok(cmd(s,'clock','advance'));assert.equal(shipments.escrow(s),0);ok(cmd(s,'clock','advance'));
+ }else{assert.equal(person(s,worker).cash,cash+1);assert.equal(s.rail,rail+1);}
+ const paid=s.events.filter(e=>e.type==='carriage.paid');assert.equal(paid.length,1);assert.equal(paid[0].data.citizen,worker);assert.equal(paid[0].data.wage,1);assert.equal(freight.report(s).carriage.people.find(p=>p.id===worker).earned,1);check(s);
+}
+console.log('PASS: opt-in, resident consent and location, stale offers, immediate fee split, delayed wage snapshot, quit/withdraw/close, replay, restart, malformed saves and conserved money');

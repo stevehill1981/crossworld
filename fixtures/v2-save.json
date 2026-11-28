@@ -1,0 +1,230 @@
+{
+  "version": 2,
+  "turn": 1,
+  "seq": 10,
+  "events": [
+    {
+      "seq": 1,
+      "turn": 0,
+      "type": "command.accepted",
+      "data": {
+        "command": {
+          "id": "original-route",
+          "actor": "rail",
+          "type": "build",
+          "a": "iron",
+          "b": "mill",
+          "good": "food"
+        }
+      }
+    },
+    {
+      "seq": 2,
+      "turn": 1,
+      "type": "shipment",
+      "data": {
+        "from": "mill",
+        "to": "iron",
+        "good": "food",
+        "quantity": 9,
+        "carrier": "rail"
+      }
+    },
+    {
+      "seq": 3,
+      "turn": 1,
+      "type": "growth",
+      "data": {
+        "town": "iron",
+        "pop": 13
+      }
+    },
+    {
+      "seq": 4,
+      "turn": 1,
+      "type": "growth",
+      "data": {
+        "town": "mill",
+        "pop": 13
+      }
+    },
+    {
+      "seq": 5,
+      "turn": 1,
+      "type": "growth",
+      "data": {
+        "town": "ash",
+        "pop": 13
+      }
+    },
+    {
+      "seq": 6,
+      "turn": 1,
+      "type": "growth",
+      "data": {
+        "town": "port",
+        "pop": 13
+      }
+    },
+    {
+      "seq": 7,
+      "turn": 1,
+      "type": "growth",
+      "data": {
+        "town": "vale",
+        "pop": 13
+      }
+    },
+    {
+      "seq": 8,
+      "turn": 1,
+      "type": "growth",
+      "data": {
+        "town": "port",
+        "pop": 14
+      }
+    },
+    {
+      "seq": 9,
+      "turn": 1,
+      "type": "growth",
+      "data": {
+        "town": "vale",
+        "pop": 14
+      }
+    },
+    {
+      "seq": 10,
+      "turn": 1,
+      "type": "command.accepted",
+      "data": {
+        "command": {
+          "id": "original-tick",
+          "actor": "clock",
+          "type": "advance"
+        }
+      }
+    }
+  ],
+  "receipts": {
+    "original-route": {
+      "ok": true,
+      "seq": 1
+    },
+    "original-tick": {
+      "ok": true,
+      "seq": 10
+    }
+  },
+  "worlds": [
+    {
+      "id": "steam",
+      "year": 1880,
+      "week": 1,
+      "rate": 1
+    },
+    {
+      "id": "electric",
+      "year": 1980,
+      "week": 2,
+      "rate": 2
+    }
+  ],
+  "towns": [
+    {
+      "id": "iron",
+      "name": "Ironbridge",
+      "world": "steam",
+      "pop": 13,
+      "cash": 79,
+      "stock": {
+        "food": 23,
+        "coal": 34,
+        "tools": 10
+      },
+      "industry": {
+        "food": 0,
+        "coal": 3,
+        "tools": 0
+      }
+    },
+    {
+      "id": "mill",
+      "name": "Millford",
+      "world": "steam",
+      "pop": 13,
+      "cash": 124,
+      "stock": {
+        "food": 23,
+        "coal": 16,
+        "tools": 10
+      },
+      "industry": {
+        "food": 3,
+        "coal": 0,
+        "tools": 0
+      }
+    },
+    {
+      "id": "ash",
+      "name": "Ashwick",
+      "world": "steam",
+      "pop": 13,
+      "cash": 106,
+      "stock": {
+        "food": 20,
+        "coal": 22,
+        "tools": 16
+      },
+      "industry": {
+        "food": 1,
+        "coal": 1,
+        "tools": 1
+      }
+    },
+    {
+      "id": "port",
+      "name": "Port Meridian",
+      "world": "electric",
+      "pop": 14,
+      "cash": 112,
+      "stock": {
+        "food": 19,
+        "coal": 11,
+        "tools": 58
+      },
+      "industry": {
+        "food": 1,
+        "coal": 0,
+        "tools": 4
+      }
+    },
+    {
+      "id": "vale",
+      "name": "Green Vale",
+      "world": "electric",
+      "pop": 14,
+      "cash": 112,
+      "stock": {
+        "food": 55,
+        "coal": 23,
+        "tools": 10
+      },
+      "industry": {
+        "food": 4,
+        "coal": 1,
+        "tools": 0
+      }
+    }
+  ],
+  "rail": 124,
+  "merchant": 100,
+  "routes": [
+    {
+      "a": "iron",
+      "b": "mill",
+      "good": "food"
+    }
+  ],
+  "gate": false
+}

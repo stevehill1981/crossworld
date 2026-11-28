@@ -1,0 +1,13 @@
+# Optional buyer-local supplier discovery/1
+
+`GET /gcp/capabilities` advertises `federation.purchaseDiscovery` on eligible Node authorities:
+
+```json
+{"profile":"crossworld-purchase-discovery/1","report":"/purchases/report","action":"/purchases/action","peerWildcard":"*","remoteTownWildcard":"*","trustScope":"current-trusted-peers","sharedBudget":true}
+```
+
+A `POST /purchases/action` `create` request uses existing purchase mandate fields, with both `peer` and `remoteTown` equal to `"*"` and a required valid `targetStock`. Mixed wildcard/pinned fields and exact-term wildcards are invalid. The controlled owner must have an eligible local business and at least one configured trusted peer; an active discovery mandate conflicts with any other active purchase mandate of this owner. Creation is UUID-idempotent, immutable, and upgrades the local save to schema 18. Scope is dynamic: only actual currently trusted signing authorities qualify, including authorities explicitly trusted after authorization. The wildcard is local policy data only; no wildcard is permitted in signed federation terms. Existing authenticated-by-signature message validation and address checks precede matching. No new network endpoint or seller requirement.
+
+All ordinary targeted terms, projected-stock checks, storage and export reservations, one outstanding private commitment per owner, and lifetime acceptance limits apply. The budget is shared across every matching seller. Competition/1 compares actual offers in the same direction; optional reliability scoring uses the actual signed seller fingerprint for the buyer's history across all purchase policies, not the wildcard. Cancellation counts as an unwound acceptance and consumes a lot. Replay does not consume additional authorization. The report includes `discoveredSuppliers`, an array sorted by fingerprint with `{peer, finished, unwound}` records for actual counterparties of accepted trades by that owner across current and old mandates (pending trades appear with zero terminal counts). These are locally derived, not relay-supplied. Other report fields remain compatible. An opted-in wildcard mandate does not report a single aggregate `supplierHistory` because that would erase differences between suppliers.
+
+The existing match-purchase and match-purchase-batch actions, acceptance rows and federation/1 settlement are unchanged. Clients need not implement the profile to relay compatible signed offers. Conformance tests: `supplier_discovery_test.js` and `supplier_discovery_http_test.py`. This profile is optional; it does not require central discovery, shared clocks, shared currencies or remote ownership.

@@ -1,0 +1,116 @@
+{
+  "schema": "harbor/1",
+  "authority": "FIXTURE_AUTHORITY",
+  "week": 4,
+  "stock": {
+    "food": 0,
+    "coal": 0,
+    "tools": 21
+  },
+  "crew": 4,
+  "allocation": {
+    "fish": 0,
+    "salvage": 1,
+    "forge": 3
+  },
+  "fed": 12,
+  "shortages": 4,
+  "breakwater": 0,
+  "events": [
+    {
+      "week": 1,
+      "type": "cooperative.week",
+      "storm": false,
+      "catch": 0,
+      "forged": 3,
+      "meals": 4
+    },
+    {
+      "week": 2,
+      "type": "cooperative.week",
+      "storm": false,
+      "catch": 0,
+      "forged": 3,
+      "meals": 4
+    },
+    {
+      "week": 3,
+      "type": "cooperative.week",
+      "storm": true,
+      "catch": 0,
+      "forged": 0,
+      "meals": 4
+    },
+    {
+      "week": 4,
+      "type": "cooperative.week",
+      "storm": false,
+      "catch": 0,
+      "forged": 3,
+      "meals": 0
+    }
+  ],
+  "transfers": {},
+  "receipts": {
+    "old-allocate": {
+      "request": {
+        "id": "old-allocate",
+        "actor": "cooperative",
+        "type": "allocate",
+        "allocation": {
+          "fish": 0,
+          "salvage": 1,
+          "forge": 3
+        }
+      },
+      "response": {
+        "ok": true,
+        "week": 0
+      }
+    },
+    "old-week-0": {
+      "request": {
+        "id": "old-week-0",
+        "actor": "cooperative",
+        "type": "tick"
+      },
+      "response": {
+        "ok": true,
+        "week": 1
+      }
+    },
+    "old-week-1": {
+      "request": {
+        "id": "old-week-1",
+        "actor": "cooperative",
+        "type": "tick"
+      },
+      "response": {
+        "ok": true,
+        "week": 2
+      }
+    },
+    "old-week-2": {
+      "request": {
+        "id": "old-week-2",
+        "actor": "cooperative",
+        "type": "tick"
+      },
+      "response": {
+        "ok": true,
+        "week": 3
+      }
+    },
+    "old-week-3": {
+      "request": {
+        "id": "old-week-3",
+        "actor": "cooperative",
+        "type": "tick"
+      },
+      "response": {
+        "ok": true,
+        "week": 4
+      }
+    }
+  }
+}

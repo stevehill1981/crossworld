@@ -1,0 +1,7 @@
+# crossworld-shop-freight/1
+
+Optional local extension of `crossworld-shopkeeper/1`, advertised under `local.householdBudget.privateHeat.retail.shop.freight` in `GET /gcp/capabilities`. The base shop capability retains `scope: "same-town"`. The nested capability declares `field: "allowFreight"`, `default: false`, `priceIncludesFreight: true`, and `scope: "direct-local-world-route"`.
+
+The existing `POST /command` market `set-procurement` accepts optional boolean `allowFreight`, along with its existing fields, unique command ID and controlled shop owner. Omitted or false means local-only, including on replacement of an existing policy. Non-boolean values are rejected; persisted invalid values are rejected during save validation. The optional field is stored with the existing procurement object; no migration or schema number change. Reports expose the field when present. Pause by sending the current policy with `enabled: false`; the pause does not unwind existing freight commitments.
+
+For opted-in remote purchases, the existing market settlement checks the remote listing and current freight ID, fee, capacity, and shipment delay if enabled. It generates existing `market.filled` or `shipment.booked` events with mode `shop-procurement`. No new signed messages, wire formats, currency, authority, or clock semantics. External engines and clients can continue to use their existing protocols; they need not implement this capability. This extension does not address cross-authority routing. See SHOP-FREIGHT.md for simulation policy and limitations.
